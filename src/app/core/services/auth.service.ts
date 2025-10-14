@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Global } from './global';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
-import { Auth } from '@models/auth.model';
+import { Auth } from '../../features/auth/models/auth.model';
 //import { TokenService } from './token.service';
 import { Router } from '@angular/router';
 //import { RoleService } from './role.service';

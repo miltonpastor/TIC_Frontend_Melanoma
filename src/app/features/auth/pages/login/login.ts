@@ -11,8 +11,8 @@ import {
   Validators,
 } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
-import { RequestStatus } from '@myTypes/request-status.type';
-import { AuthService } from '@services/auth.service';
+import { RequestStatus } from '../../../../shared/types/request-status.type';
+import { AuthService } from '../../../../core/services/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -94,7 +94,7 @@ export class Login {
       //       else if (err.error.message === 'User desactivated')
       //         this.statusMessage = 'Tu cuenta aún no ha sido activada';
       //     },
-      //   });  
+      //   });
       this._router.navigate(['/main-menu']);
     } else {
       this.accessForm.markAllAsTouched();

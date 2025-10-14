@@ -18,14 +18,11 @@
       "@environments/*": [
         "./src/environments/*"
       ],
-      "@myTypes/*": [
-        "./src/app/types/*"
-      ],
       "@guards/*": [
         "./src/app/guards/*"
       ],
       "@services/*": [
-        "./src/app/services/*"
+        "src/app/core/services/*"
       ],
       "@models/*": [
         "./src/app/models/*"
