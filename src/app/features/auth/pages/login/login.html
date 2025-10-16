@@ -43,11 +43,7 @@
 
       <!-- Olvidé mi contraseña -->
       <div class="text-right mb-4">
-        <a mat-button color="primary" [routerLink]="['/email-sending']" [state]="{
-            title: 'Recupera tu contraseña',
-            text: 'Ingresa tu correo para enviarte un código y restablecer tu contraseña.',
-            type: 'recover_password'
-          }">
+        <a mat-button color="primary" [routerLink]="['/auth/forgot-password']">
           Olvidé mi contraseña
         </a>
       </div>

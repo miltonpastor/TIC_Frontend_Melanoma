@@ -2,10 +2,19 @@ import { Injectable } from '@angular/core';
 import { Global } from './global';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
-import { Auth } from '../../features/auth/models/auth.model';
-//import { TokenService } from './token.service';
+import {
+  RegisterRequest,
+  RegisterResponse,
+  LoginRequest,
+  LoginResponse,
+  ForgotPasswordRequest,
+  ConfirmSignupRequest,
+  ResendConfirmationRequest,
+  SimpleStatusResponse,
+  MeResponse
+} from '../../features/auth/models/auth.model';
+import { TokenService } from './token.service';
 import { Router } from '@angular/router';
-//import { RoleService } from './role.service';
 
 @Injectable({
   providedIn: 'root'
@@ -15,53 +24,55 @@ export class AuthService {
 
   constructor(
     private readonly _http: HttpClient,
-    //private readonly _tokenService: TokenService,
-    //private readonly _roleService: RoleService,
+    private readonly _tokenService: TokenService,
     private readonly _router: Router,
   ) { }
 
-  login(email: string, password: string): Observable<Auth> {
-    const body = { email, password };
+  register(data: RegisterRequest): Observable<RegisterResponse> {
+    const headers = new HttpHeaders().set('Content-Type', 'application/json');
+    return this._http.post<RegisterResponse>(`${this.url}/register`, data, { headers });
+  }
+
+  login(data: LoginRequest): Observable<LoginResponse> {
     const headers = new HttpHeaders().set('Content-Type', 'application/json');
     return this._http
-      .post<Auth>(`${this.url}/login`, body, { headers, withCredentials: true })
+      .post<LoginResponse>(`${this.url}/login`, data, { headers })
       .pipe(
-        tap(() => {
-          // No guardar token, se maneja por cookie
+        tap((response) => {
+          this._tokenService.saveTokens(
+            response.access_token,
+            response.id_token,
+            response.refresh_token
+          );
         }),
       );
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  logout(): Observable<any> {
-    return this._http.post(`${this.url}/logout`, {}, { withCredentials: true });
+  confirmSignup(data: ConfirmSignupRequest): Observable<SimpleStatusResponse> {
+    const headers = new HttpHeaders().set('Content-Type', 'application/json');
+    return this._http.post<SimpleStatusResponse>(`${this.url}/confirm-signup`, data, { headers });
   }
 
-  sendCode(email: string, type: string): Observable<{ message: string }> {
-    const body = { email, type };
+  resendConfirmation(data: ResendConfirmationRequest): Observable<SimpleStatusResponse> {
     const headers = new HttpHeaders().set('Content-Type', 'application/json');
-    return this._http.post<{ message: string }>(`${this.url}/send-code`, body, {
-      headers,
-    });
+    return this._http.post<SimpleStatusResponse>(`${this.url}/resend-confirmation`, data, { headers });
   }
 
-  verifyCode(email: string, code: string, type: string): Observable<string> {
-    const body = { email, code, type }; // Objeto con el código
+  forgotPassword(data: ForgotPasswordRequest): Observable<any> {
     const headers = new HttpHeaders().set('Content-Type', 'application/json');
-    return this._http.post<string>(`${this.url}/verify-code`, body, {
-      headers,
-    });
+    return this._http.post(`${this.url}/forgot-password`, data, { headers });
   }
 
-  changePassword(
-    email: string,
-    code: string,
-    newPassword: string,
-  ): Observable<boolean> {
-    const body = { email, code, newPassword };
-    const headers = new HttpHeaders().set('Content-Type', 'application/json');
-    return this._http.patch<boolean>(`${this.url}/change-password`, body, {
-      headers,
-    });
+  me(): Observable<MeResponse> {
+    return this._http.get<MeResponse>(`${this.url}/me`);
+  }
+
+  logout(): void {
+    this._tokenService.clearTokens();
+    this._router.navigate(['/auth/login']);
+  }
+
+  isAuthenticated(): boolean {
+    return this._tokenService.isAuthenticated();
   }
 }

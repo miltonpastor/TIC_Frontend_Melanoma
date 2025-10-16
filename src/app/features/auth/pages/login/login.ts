@@ -75,39 +75,33 @@ export class Login {
 
   loginUser() {
     if (this.accessForm.valid) {
-      // this.status = 'loading';
-      // this._authService
-      //   .login(this.email?.value, this.password?.value)
-      //   .subscribe({
-      //     next: () => {
-      //       this.status = 'success';
-      //       this._router.navigate(['/main-menu']);
-      //     },
-      //     error: (err) => {
-      //       this.status = 'failed';
-      //       if (err.error.message === 'No user was found')
-      //         this.statusMessage =
-      //           'No se encontró una cuenta con el correo ingresado. ¡Regístrate ahora!';
-      //       else if (err.error.message === 'Incorrect password')
-      //         this.statusMessage =
-      //           'Correo electrónico o contraseña incorrectos. Verifica tus datos e inténtalo de nuevo.';
-      //       else if (err.error.message === 'User desactivated')
-      //         this.statusMessage = 'Tu cuenta aún no ha sido activada';
-      //     },
-      //   });
-      this._router.navigate(['/main-menu']);
+      this.status = 'loading';
+      this._authService
+        .login({
+          email: this.email?.value,
+          password: this.password?.value
+        })
+        .subscribe({
+          next: () => {
+            this.status = 'success';
+            this._router.navigate(['/app/main-menu']);
+          },
+          error: (err) => {
+            this.status = 'failed';
+            console.error('Error en login:', err);
+            if (err.error?.detail) {
+              this.statusMessage = err.error.detail;
+            } else {
+              this.statusMessage = 'Error al iniciar sesión. Verifica tus credenciales.';
+            }
+          },
+        });
     } else {
       this.accessForm.markAllAsTouched();
     }
   }
 
   register() {
-    this._router.navigate(['/email-sending'], {
-      state: {
-        title: 'Crea tu cuenta',
-        text: 'Introduce tu correo electrónico para comenzar a crear tu cuenta',
-        type: 'create_account',
-      },
-    });
+    this._router.navigate(['/auth/register']);
   }
 }

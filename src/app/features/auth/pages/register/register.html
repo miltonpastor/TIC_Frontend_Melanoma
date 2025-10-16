@@ -1,0 +1,99 @@
+<div class="flex justify-center items-center h-screen">
+    <mat-card class="w-80 sm:w-96 p-6">
+        <h2 class="text-center text-3xl font-bold mb-5">{{ title }}</h2>
+
+        <form [formGroup]="registerForm" (ngSubmit)="registerUser()">
+            <!-- Email -->
+            <mat-form-field class="w-full mb-4">
+                <mat-label>Email</mat-label>
+                <input matInput placeholder="Ej. pat@ejemplo.com" formControlName="email" type="email" />
+                @if (email?.hasError('required')) {
+                <mat-error>
+                    Introduce tu email
+                </mat-error>
+                }
+                @if (email?.hasError('pattern')) {
+                <mat-error>
+                    Introduce un email válido
+                </mat-error>
+                }
+            </mat-form-field>
+
+            <!-- Password -->
+            <mat-form-field class="w-full mb-4">
+                <mat-label>Contraseña</mat-label>
+                <input matInput [type]="passwordVisible ? 'text' : 'password'" formControlName="password" />
+                <button mat-icon-button matSuffix type="button" (click)="passwordVisible = !passwordVisible"
+                    [attr.aria-label]="'Mostrar u ocultar contraseña'">
+                    <mat-icon>
+                        {{ passwordVisible ? 'visibility_off' : 'visibility' }}
+                    </mat-icon>
+                </button>
+                @if (password?.hasError('required')) {
+                <mat-error>
+                    Introduce una contraseña
+                </mat-error>
+                }
+                @if (password?.hasError('minlength')) {
+                <mat-error>
+                    La contraseña debe tener al menos 8 caracteres
+                </mat-error>
+                }
+                @if (password?.hasError('pattern')) {
+                <mat-error>
+                    La contraseña debe contener mayúsculas, minúsculas, números y caracteres especiales
+                </mat-error>
+                }
+            </mat-form-field>
+
+            <!-- Confirm Password -->
+            <mat-form-field class="w-full mb-4">
+                <mat-label>Confirmar contraseña</mat-label>
+                <input matInput [type]="confirmPasswordVisible ? 'text' : 'password'"
+                    formControlName="confirmPassword" />
+                <button mat-icon-button matSuffix type="button"
+                    (click)="confirmPasswordVisible = !confirmPasswordVisible"
+                    [attr.aria-label]="'Mostrar u ocultar contraseña'">
+                    <mat-icon>
+                        {{ confirmPasswordVisible ? 'visibility_off' : 'visibility' }}
+                    </mat-icon>
+                </button>
+                @if (confirmPassword?.hasError('required')) {
+                <mat-error>
+                    Confirma tu contraseña
+                </mat-error>
+                }
+                @if (confirmPassword?.hasError('passwordMismatch')) {
+                <mat-error>
+                    Las contraseñas no coinciden
+                </mat-error>
+                }
+            </mat-form-field>
+
+            <!-- Estado de error -->
+            @if (status === 'failed') {
+            <mat-card class="bg-red-50 border border-red-300 p-3 mb-4">
+                <h3 class="text-sm font-bold text-red-700">Algo salió mal</h3>
+                <p class="text-xs text-gray-700">{{ statusMessage }}</p>
+            </mat-card>
+            }
+
+            <!-- Botones -->
+            <div class="flex flex-col items-center gap-4">
+                <button mat-raised-button color="primary" type="submit" [disabled]="status === 'loading'">
+                    @if (status === 'loading') {
+                    <mat-icon class="mr-2 spin">autorenew</mat-icon>
+                    }
+                    Crear cuenta
+                </button>
+
+                <div class="text-center">
+                    <span class="text-sm text-gray-600">¿Ya tienes cuenta? </span>
+                    <button mat-button color="primary" type="button" (click)="goToLogin()">
+                        Inicia sesión
+                    </button>
+                </div>
+            </div>
+        </form>
+    </mat-card>
+</div>
