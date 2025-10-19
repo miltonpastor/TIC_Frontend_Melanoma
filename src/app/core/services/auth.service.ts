@@ -8,6 +8,7 @@ import {
   LoginRequest,
   LoginResponse,
   ForgotPasswordRequest,
+  ResetPasswordRequest,
   ConfirmSignupRequest,
   ResendConfirmationRequest,
   SimpleStatusResponse,
@@ -61,6 +62,11 @@ export class AuthService {
   forgotPassword(data: ForgotPasswordRequest): Observable<any> {
     const headers = new HttpHeaders().set('Content-Type', 'application/json');
     return this._http.post(`${this.url}/forgot-password`, data, { headers });
+  }
+
+  resetPassword(data: ResetPasswordRequest): Observable<SimpleStatusResponse> {
+    const headers = new HttpHeaders().set('Content-Type', 'application/json');
+    return this._http.post<SimpleStatusResponse>(`${this.url}/reset-password`, data, { headers });
   }
 
   me(): Observable<MeResponse> {

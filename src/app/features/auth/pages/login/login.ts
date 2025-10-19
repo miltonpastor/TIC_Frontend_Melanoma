@@ -89,11 +89,7 @@ export class Login {
           error: (err) => {
             this.status = 'failed';
             console.error('Error en login:', err);
-            if (err.error?.detail) {
-              this.statusMessage = err.error.detail;
-            } else {
               this.statusMessage = 'Error al iniciar sesión. Verifica tus credenciales.';
-            }
           },
         });
     } else {

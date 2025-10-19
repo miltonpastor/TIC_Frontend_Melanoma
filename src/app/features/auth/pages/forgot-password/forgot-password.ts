@@ -73,7 +73,13 @@ export class ForgotPassword {
                 .subscribe({
                     next: (response) => {
                         this.status = 'success';
-                        this.statusMessage = 'Se ha enviado un código de recuperación a tu correo electrónico. Revisa tu bandeja de entrada.';
+                        this.statusMessage = 'Se ha enviado un código de recuperación a tu correo electrónico.';
+                        // Redirigir a reset-password después de 2 segundos
+                        setTimeout(() => {
+                            this._router.navigate(['/auth/reset-password'], {
+                                state: { email: this.email?.value }
+                            });
+                        }, 2000);
                     },
                     error: (err) => {
                         this.status = 'failed';

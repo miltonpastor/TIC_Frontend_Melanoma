@@ -13,6 +13,12 @@ export interface ForgotPasswordRequest {
   email: string;
 }
 
+export interface ResetPasswordRequest {
+  email: string;
+  code: string;
+  new_password: string;
+}
+
 export interface ConfirmSignupRequest {
   email: string;
   code: string;
