@@ -1,0 +1,75 @@
+<div class="flex justify-center items-center py-8">
+  <mat-card class="w-80 sm:w-96 p-6">
+    <h2 class="text-center text-3xl font-bold mb-5">{{ title }}</h2>
+
+    <form [formGroup]="accessForm" (ngSubmit)="loginUser()">
+      <!-- Email -->
+      <mat-form-field class="w-full mb-4">
+        <mat-label>Email</mat-label>
+        <input matInput placeholder="Ej. pat@ejemplo.com" formControlName="email" type="email" />
+        @if (email?.hasError('required')) {
+        <mat-error>
+          Introduce tu mail
+        </mat-error>
+        }
+        @if (email?.hasError('pattern')) {
+        <mat-error>
+          Introduce un mail válido
+        </mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Password -->
+      <mat-form-field class="w-full mb-4">
+        <mat-label>Contraseña</mat-label>
+        <input matInput [type]="passwordVisible ? 'text' : 'password'" formControlName="password" />
+        <button mat-icon-button matSuffix type="button" (click)="passwordVisible = !passwordVisible"
+          [attr.aria-label]="'Mostrar u ocultar contraseña'">
+          <mat-icon>
+            {{ passwordVisible ? 'visibility_off' : 'visibility' }}
+          </mat-icon>
+        </button>
+        @if (password?.hasError('required')) {
+        <mat-error>
+          Introduce una contraseña
+        </mat-error>
+        }
+        @if (password?.hasError('pattern')) {
+        <mat-error>
+          La contraseña debe tener 8 caracteres o más
+        </mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Olvidé mi contraseña -->
+      <div class="text-right mb-4">
+        <a mat-button color="primary" [routerLink]="['/auth/forgot-password']">
+          Olvidé mi contraseña
+        </a>
+      </div>
+
+      <!-- Estado de error -->
+      @if (status === 'failed') {
+      <mat-card class="bg-red-50 border border-red-300 p-3 mb-4">
+        <h3 class="text-sm font-bold text-red-700">Algo salió mal</h3>
+        <p class="text-xs text-gray-700">{{ statusMessage }}</p>
+      </mat-card>
+      }
+
+
+      <!-- Botones -->
+      <div class="flex flex-col items-center gap-4">
+        <button mat-raised-button color="primary" type="submit" [disabled]="status === 'loading'">
+          @if (status === 'loading') {
+          <mat-icon class="mr-2 spin">autorenew</mat-icon>
+          }
+          Acceder
+        </button>
+
+        <button mat-stroked-button color="primary" type="button" (click)="register()">
+          Registrarse
+        </button>
+      </div>
+    </form>
+  </mat-card>
+</div>

@@ -1,0 +1,62 @@
+<div class="flex justify-center items-center h-screen">
+  <mat-card class="w-80 sm:w-96 p-6">
+    <h2 class="text-center text-3xl font-bold mb-3">{{ title }}</h2>
+    <p class="text-center text-sm text-gray-600 mb-5">
+      Hemos enviado un código de verificación a <strong>{{ email }}</strong>
+    </p>
+
+    <form [formGroup]="confirmForm" (ngSubmit)="confirmSignup()">
+      <!-- Code -->
+      <mat-form-field class="w-full mb-4">
+        <mat-label>Código de verificación</mat-label>
+        <input matInput placeholder="Ingresa el código de 6 dígitos" formControlName="code" type="text" />
+        @if (code?.hasError('required')) {
+        <mat-error>
+          Introduce el código de verificación
+        </mat-error>
+        }
+        @if (code?.hasError('minlength')) {
+        <mat-error>
+          El código debe tener al menos 6 caracteres
+        </mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Estado de éxito -->
+      @if (status === 'success') {
+      <mat-card class="bg-green-50 border border-green-300 p-3 mb-4">
+        <h3 class="text-sm font-bold text-green-700">¡Éxito!</h3>
+        <p class="text-xs text-gray-700">{{ statusMessage }}</p>
+      </mat-card>
+      }
+
+      <!-- Estado de error -->
+      @if (status === 'failed') {
+      <mat-card class="bg-red-50 border border-red-300 p-3 mb-4">
+        <h3 class="text-sm font-bold text-red-700">Algo salió mal</h3>
+        <p class="text-xs text-gray-700">{{ statusMessage }}</p>
+      </mat-card>
+      }
+
+      <!-- Botones -->
+      <div class="flex flex-col items-center gap-4">
+        <button mat-raised-button color="primary" type="submit" [disabled]="status === 'loading'">
+          @if (status === 'loading') {
+          <mat-icon class="mr-2 spin">autorenew</mat-icon>
+          }
+          Confirmar cuenta
+        </button>
+
+        <button mat-button color="accent" type="button" (click)="resendCode()" [disabled]="status === 'loading'">
+          Reenviar código
+        </button>
+
+        <div class="text-center">
+          <button mat-button color="primary" type="button" (click)="goToLogin()">
+            Volver al inicio de sesión
+          </button>
+        </div>
+      </div>
+    </form>
+  </mat-card>
+</div>

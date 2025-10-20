@@ -1,0 +1,30 @@
+<div class="container mx-auto p-8">
+  <!-- Botones de opciones -->
+  <div class="mb-8">
+    <app-upload-options [selectedOption]="selectedOption" (optionSelected)="onOptionSelected($event)">
+    </app-upload-options>
+  </div>
+
+  <!-- Cuadro central -->
+  <mat-card class="flex items-center justify-center relative" style="min-height: 400px;">
+    @if (isLoading) {
+    <div class="flex flex-col items-center gap-4">
+      <mat-spinner></mat-spinner>
+      <p class="text-gray-600">Procesando imagen...</p>
+    </div>
+    }
+
+    @if (!isLoading && imagePreview) {
+    <app-image-preview [imagePreview]="imagePreview" (analyze)="uploadImage()" (cancelPreview)="resetUpload()">
+    </app-image-preview>
+    }
+
+    @if (!isLoading && !imagePreview) {
+    <app-image-upload-zone [selectedOption]="selectedOption" (fileSelected)="onFileSelected($event)">
+    </app-image-upload-zone>
+    }
+  </mat-card>
+
+  <app-melanoma-result [result]="melanomaResult"></app-melanoma-result>
+
+</div>

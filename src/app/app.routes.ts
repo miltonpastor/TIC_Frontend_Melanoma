@@ -1,15 +1,22 @@
 import { Routes } from '@angular/router';
-import { Login } from '@components/system-access/login/login';
-
+import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
-  // rutas públicas
+  // Rutas públicas (autenticación)
   {
-    //canMatch: [redirectGuard], //TODO: Implementar guard
-    path: 'login',
-    component: Login,
+    path: 'auth',
+    loadChildren: () => import('./features/auth/auth.routes').then(m => m.AUTH_ROUTES)
   },
-  { path: '**', redirectTo: 'login' },
 
-  // rutas privadas
+  // Rutas privadas (área protegida)
+  {
+    path: 'app/main-menu',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/main-menu/pages/main-menu/main-menu').then(m => m.MainMenu)
+  },
+
+  // Redirección por defecto
+  { path: '', redirectTo: 'auth/login', pathMatch: 'full' },
+  { path: '**', redirectTo: 'auth/login' },
 ];
+
