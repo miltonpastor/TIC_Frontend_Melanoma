@@ -10,9 +10,9 @@ export const routes: Routes = [
 
   // Rutas privadas (área protegida)
   {
-    path: 'app',
+    path: 'app/main-menu',
     canActivate: [authGuard],
-    loadChildren: () => import('./features/home/home.routes').then(m => m.HOME_ROUTES)
+    loadComponent: () => import('./features/main-menu/pages/main-menu/main-menu').then(m => m.MainMenu)
   },
 
   // Redirección por defecto
