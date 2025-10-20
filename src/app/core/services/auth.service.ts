@@ -69,6 +69,7 @@ export class AuthService {
     return this._http.post<SimpleStatusResponse>(`${this.url}/reset-password`, data, { headers });
   }
 
+  // TODO: definir endpoint en el backend
   me(): Observable<MeResponse> {
     return this._http.get<MeResponse>(`${this.url}/me`);
   }
