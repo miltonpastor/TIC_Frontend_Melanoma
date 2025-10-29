@@ -2,6 +2,9 @@ import { Component, inject } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
+import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
 
@@ -22,6 +25,9 @@ import { RequestStatus } from '../../../../shared/types/request-status.type';
     MatCardModule,
     MatProgressSpinnerModule,
     MatSnackBarModule,
+    MatFormFieldModule,
+    MatSelectModule,
+    FormsModule,
     MelanomaResultComponent,
     UploadOptionsComponent,
     ImageUploadZoneComponent,
@@ -38,7 +44,7 @@ export class MainMenu {
   uploadStatus: RequestStatus = 'init';
   selectedFile: File | null = null;
   imagePreview: string | null = null;
-  modelType: 'cnn' | 'transformers' = 'cnn';
+  modelType: 'cnn' | 'transformers' | null = null;
 
   onOptionSelected(option: string) {
     this.selectedOption = option;
@@ -58,10 +64,13 @@ export class MainMenu {
     reader.readAsDataURL(file);
   }
 
-  // TODO: refactorizar logica
   async uploadImage() {
     if (!this.selectedFile) {
       this.snackBar.open('Por favor selecciona una imagen', 'Cerrar', { duration: 3000 });
+      return;
+    }
+    if (!this.modelType) {
+      this.snackBar.open('Por favor seleccione el modelo de análisis', 'Cerrar', { duration: 3000 });
       return;
     }
 
@@ -69,13 +78,9 @@ export class MainMenu {
     this.melanomaResult = null;
 
     try {
-      const base64Content = await this.imagenesService.fileToBase64(this.selectedFile);
-
-      const response = await firstValueFrom(this.imagenesService.uploadImageBase64({
-        filename: this.selectedFile.name,
-        content_base64: base64Content,
-        model_type: this.modelType
-      }));
+      const response = await firstValueFrom(
+        this.imagenesService.uploadImageFile(this.selectedFile, this.modelType)
+      );
 
       if (response) {
         this.uploadStatus = 'success';
@@ -95,12 +100,12 @@ export class MainMenu {
 
   // TODO: refactorizar logica
   processResult(response: any) {
-    const prediction = response.result?.prediction?.toLowerCase();
+    const className = response.result?.class_name?.toLowerCase();
 
-    if (prediction) {
-      if (prediction.includes('benign') || prediction.includes('benigno')) {
+    if (className) {
+      if (className.includes('benign') || className.includes('benigno')) {
         this.melanomaResult = 'benign';
-      } else if (prediction.includes('malignant') || prediction.includes('maligno')) {
+      } else if (className.includes('malignant') || className.includes('maligno')) {
         this.melanomaResult = 'malignant';
       }
     }
