@@ -8,8 +8,8 @@ export interface ImageUploadResponse {
   transaction_id: number;
   s3_url: string;
   result: {
-    prediction: string;
-    confidence: number;
-    [key: string]: any;
+    class: number;
+    class_name: string;
+    score: number;
   };
 }
