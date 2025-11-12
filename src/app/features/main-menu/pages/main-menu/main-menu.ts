@@ -98,7 +98,6 @@ export class MainMenu {
     }
   }
 
-  // TODO: refactorizar logica
   processResult(response: any) {
     const className = response.result?.class_name?.toLowerCase();
 
