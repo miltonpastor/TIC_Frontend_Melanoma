@@ -11,6 +11,7 @@ import { CommonModule } from '@angular/common';
 })
 export class MelanomaResultComponent {
   @Input() result: 'benign' | 'malignant' | null = null;
+  @Input() confidencePercentage: number = 0;
 
   get resultText(): string {
     if (this.result === 'benign') {

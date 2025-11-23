@@ -11,5 +11,6 @@ export interface ImageUploadResponse {
     class: number;
     class_name: string;
     score: number;
+    confidence_percentage: number;
   };
 }
