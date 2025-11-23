@@ -1,11 +1,17 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatButtonModule } from '@angular/material/button';
+import { RouterLink } from '@angular/router';
 import { UserMenuComponent } from '../user-menu/user-menu';
+import { AuthService } from '../../../core/services/auth.service';
+
 
 @Component({
   selector: 'app-header',
   imports: [
     MatToolbarModule,
+    MatButtonModule,
+    RouterLink,
     UserMenuComponent
   ],
   templateUrl: './header.html',
@@ -13,4 +19,9 @@ import { UserMenuComponent } from '../user-menu/user-menu';
 })
 export class Header {
   title = 'Detector Melanoma';
+    private readonly authService = inject(AuthService);
+
+    get isAuthenticated(): boolean {
+        return this.authService.isAuthenticated();
+    }
 }

@@ -3,6 +3,18 @@ import { authGuard } from './core/guards/auth.guard';
 import { publicGuard } from './core/guards/public.guard';
 
 export const routes: Routes = [
+  // Página de inicio (pública)
+  {
+    path: '',
+    loadComponent: () => import('./features/home/home').then(m => m.HomeComponent)
+  },
+
+  // Acerca de (pública)
+  {
+    path: 'about',
+    loadComponent: () => import('./features/about/about').then(m => m.AboutComponent)
+  },
+
   // Rutas públicas (autenticación)
   {
     path: 'auth',
@@ -18,7 +30,6 @@ export const routes: Routes = [
   },
 
   // Redirección por defecto
-  { path: '', redirectTo: 'auth/login', pathMatch: 'full' },
-  { path: '**', redirectTo: 'auth/login' },
+  { path: '**', redirectTo: '', pathMatch: 'full' },
 ];
 

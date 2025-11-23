@@ -1,6 +1,23 @@
 <mat-toolbar color="primary" class="shadow-md">
   <div class="flex items-center justify-between w-full px-4">
-    <span class="text-xl font-semibold">{{ title }}</span>
-    <app-user-menu></app-user-menu>
+    <div class="flex items-center gap-4">
+      <span class="text-xl font-semibold">{{ title }}</span>
+      <nav class="flex gap-4 ml-8 text-base text-gray-700">
+        <a routerLink="/" class="  hover:text-black">Inicio</a>
+        <a routerLink="/about" class=" hover:text-black">Acerca de</a>
+      </nav>
+    </div>
+    <div class="flex items-center gap-2">
+      @if (!isAuthenticated) {
+      <button mat-button routerLink="/auth/login" class="!text-base">
+        Iniciar Sesión
+      </button>
+      <button mat-raised-button routerLink="/auth/register" class="!text-base">
+        Registrarse
+      </button>
+      } @else {
+      <app-user-menu></app-user-menu>
+      }
+    </div>
   </div>
 </mat-toolbar>
