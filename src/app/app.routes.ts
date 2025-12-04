@@ -3,26 +3,38 @@ import { authGuard } from './core/guards/auth.guard';
 import { publicGuard } from './core/guards/public.guard';
 
 export const routes: Routes = [
-  // Página de inicio (pública)
+  // --------------------------
+  // Rutas públicas
+  // --------------------------
+
+  // Página de inicio (home)
   {
     path: '',
+    canActivate: [publicGuard],
     loadComponent: () => import('./features/home/home').then(m => m.HomeComponent)
   },
-
-  // Acerca de (pública)
-  {
-    path: 'about',
-    loadComponent: () => import('./features/about/about').then(m => m.AboutComponent)
-  },
-
-  // Rutas públicas (autenticación)
+  // Rutas autenticación login y registro
   {
     path: 'auth',
     canActivate: [publicGuard],
     loadChildren: () => import('./features/auth/auth.routes').then(m => m.AUTH_ROUTES)
   },
 
-  // Rutas privadas (área protegida)
+  // --------------------------
+  // Rutas informativas
+  // --------------------------
+
+  // Acerca de
+  {
+    path: 'about',
+    loadComponent: () => import('./features/about/about').then(m => m.AboutComponent)
+  },
+
+  // --------------------------
+  // Rutas privadas
+  // --------------------------
+
+  // Menú principal (app)
   {
     path: 'app/main-menu',
     canActivate: [authGuard],

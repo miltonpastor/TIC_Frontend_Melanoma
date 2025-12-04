@@ -3,8 +3,10 @@
     <div class="flex items-center gap-4">
       <span class="text-xl font-semibold">{{ title }}</span>
       <nav class="flex gap-4 ml-8 text-base text-gray-700">
-        <a routerLink="/" class="  hover:text-black">Inicio</a>
-        <a routerLink="/about" class=" hover:text-black">Acerca de</a>
+        <a [routerLink]="isAuthenticated ? '/app/main-menu' : '/'" class="hover:text-black">
+          {{ isAuthenticated ? 'Menú Principal' : 'Inicio' }}
+        </a>
+        <a routerLink="/about" class="hover:text-black">Acerca de</a>
       </nav>
     </div>
     <div class="flex items-center gap-2">
