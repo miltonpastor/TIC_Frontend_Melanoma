@@ -1,3 +1,3 @@
 export const environment = {
-  url: 'http://localhost:8000/',
+  url: 'https://api.miltonsoftware.me/',
 };

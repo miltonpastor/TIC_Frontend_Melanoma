@@ -5,6 +5,14 @@
     </app-upload-options>
   </div>
 
+  <mat-form-field class="w-full">
+    <mat-label>Modelo de análisis</mat-label>
+    <mat-select [(ngModel)]="modelType">
+      <mat-option value="cnn">CNN</mat-option>
+      <mat-option value="transformers">Transformers</mat-option>
+    </mat-select>
+  </mat-form-field>
+
   <!-- Cuadro central -->
   <mat-card class="flex items-center justify-center relative" style="min-height: 400px;">
     @if (isLoading) {
@@ -25,6 +33,6 @@
     }
   </mat-card>
 
-  <app-melanoma-result [result]="melanomaResult"></app-melanoma-result>
+  <app-melanoma-result [result]="melanomaResult" [confidencePercentage]="confidencePercentage"></app-melanoma-result>
 
 </div>
