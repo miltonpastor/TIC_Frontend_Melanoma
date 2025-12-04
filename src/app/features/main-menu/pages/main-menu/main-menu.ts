@@ -41,6 +41,7 @@ export class MainMenu {
 
   selectedOption: string = 'upload';
   melanomaResult: 'benign' | 'malignant' | null = null;
+  confidencePercentage: number = 0;
   uploadStatus: RequestStatus = 'init';
   selectedFile: File | null = null;
   imagePreview: string | null = null;
@@ -100,6 +101,7 @@ export class MainMenu {
 
   processResult(response: any) {
     const className = response.result?.class_name?.toLowerCase();
+    this.confidencePercentage = response.result?.confidence_percentage || 0;
 
     if (className) {
       if (className.includes('benign') || className.includes('benigno')) {
@@ -115,6 +117,7 @@ export class MainMenu {
     this.imagePreview = null;
     this.uploadStatus = 'init';
     this.melanomaResult = null;
+    this.confidencePercentage = 0;
   }
 
   get isLoading(): boolean {
