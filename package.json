@@ -39,7 +39,7 @@
   },
   "devDependencies": {
     "@angular/build": "^21.0.2",
-    "@angular/cli": "^20.3.5",
+    "@angular/cli": "^21.0.2",
     "@angular/compiler-cli": "^20.3.7",
     "@types/jasmine": "~5.1.0",
     "jasmine-core": "~5.13.0",
