@@ -4,6 +4,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
+import { MatIconModule } from '@angular/material/icon';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
@@ -27,6 +28,7 @@ import { RequestStatus } from '../../../../shared/types/request-status.type';
     MatSnackBarModule,
     MatFormFieldModule,
     MatSelectModule,
+    MatIconModule,
     FormsModule,
     MelanomaResultComponent,
     UploadOptionsComponent,
@@ -40,7 +42,7 @@ export class MainMenu {
   private readonly snackBar = inject(MatSnackBar);
 
   selectedOption: string = 'upload';
-  melanomaResult: 'benign' | 'malignant' | null = null;
+  melanomaResult: 'benign' | 'melanoma' | null = null;
   confidencePercentage: number = 0;
   uploadStatus: RequestStatus = 'init';
   selectedFile: File | null = null;
@@ -106,8 +108,8 @@ export class MainMenu {
     if (className) {
       if (className.includes('benign') || className.includes('benigno')) {
         this.melanomaResult = 'benign';
-      } else if (className.includes('malignant') || className.includes('maligno')) {
-        this.melanomaResult = 'malignant';
+      } else if (className.includes('malignant') || className.includes('maligno') || className.includes('melanoma')) {
+        this.melanomaResult = 'melanoma';
       }
     }
   }
