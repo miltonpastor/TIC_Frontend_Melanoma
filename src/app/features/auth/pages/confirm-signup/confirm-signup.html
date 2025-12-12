@@ -5,7 +5,7 @@
       <!-- Header del formulario -->
       <div class="text-center mb-6">
         <div class="inline-flex items-center justify-center w-16 h-16 bg-accent-100 rounded-full mb-4">
-          <mat-icon class="!text-3xl text-accent-600">mark_email_read</mat-icon>
+          <mat-icon>mark_email_read</mat-icon>
         </div>
         <h2 class="text-2xl font-bold text-text-primary">{{ title }}</h2>
         <p class="text-text-muted mt-2 text-sm">
@@ -64,14 +64,17 @@
           </button>
 
           <button mat-stroked-button type="button" (click)="resendCode()" [disabled]="status === 'loading'"
-            class="w-full !py-2 !rounded-xl !border-accent-400 !text-accent-600 hover:!bg-accent-50 transition-all">
+            class="w-full !py-3 !text-base !font-medium !rounded-xl !border-primary-500 !text-primary-500 hover:!bg-primary-50 transition-all">
             Reenviar código
           </button>
 
-          <div class="text-center pt-2">
-            <button type="button" (click)="goToLogin()"
-              class="text-sm text-primary-500 hover:text-primary-600 font-medium transition-colors">
-              ← Volver al inicio de sesión
+          <div class="text-center pt-2 flex justify-center ">
+            <button type="button" (click)="goToLogin() "
+              class="text-sm text-primary-500 hover:text-primary-800 font-medium transition-colors cursor-pointer flex items-center">
+              <mat-icon>
+                arrow_back
+              </mat-icon>
+              Volver al inicio de sesión
             </button>
           </div>
         </div>

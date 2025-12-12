@@ -125,3 +125,12 @@ body {
   border-radius: 12px !important;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important;
 }
+
+// Source - https://stackoverflow.com/a
+// Posted by Mr.Sharp, modified by community. See post 'Timeline' for change history
+// Retrieved 2025-12-12, License - CC BY-SA 4.0
+
+.mdc-notched-outline__notch
+{
+  border-right: none;
+}
