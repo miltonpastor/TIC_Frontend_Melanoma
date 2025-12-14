@@ -4,17 +4,20 @@
       <!-- Logo y navegación -->
       <div class="flex items-center gap-8">
         <a [routerLink]="isAuthenticated ? '/app/main-menu' : '/'"
-          class="flex items-center gap-3 text-xl font-semibold hover:opacity-90 transition-opacity">
-          <mat-icon class="!text-2xl">medical_services</mat-icon>
-          <span class="hidden sm:inline">{{ title }}</span>
+          class="flex items-center gap-3 text-xl font-bold hover:opacity-90 transition-opacity">
+          <img src="img/logo.png" alt="Logo MelanomaDetect" class="h-14 w-auto">
+          <span class="hidden sm:inline">
+            <span class="text-white">Melanoma</span><span class="text-emerald-300">Detect</span>
+          </span>
         </a>
 
         <nav class="hidden md:flex items-center gap-6">
-          <a [routerLink]="isAuthenticated ? '/app/main-menu' : '/'"
+          <a [routerLink]="isAuthenticated ? '/app/main-menu' : '/'" routerLinkActive="!text-white !border-white"
+            [routerLinkActiveOptions]="{ exact: true }"
             class="text-white/90 hover:text-white font-medium transition-colors duration-200 py-2 border-b-2 border-transparent hover:border-white/50">
             {{ isAuthenticated ? 'Menú Principal' : 'Inicio' }}
           </a>
-          <a routerLink="/about"
+          <a routerLink="/about" routerLinkActive="!text-white !border-white"
             class="text-white/90 hover:text-white font-medium transition-colors duration-200 py-2 border-b-2 border-transparent hover:border-white/50">
             Acerca de
           </a>

@@ -14,7 +14,7 @@
       <!-- Icono de resultado -->
       <div [class]="'w-24 h-24 rounded-full flex items-center justify-center mb-6 ' +
                     (result === 'melanoma' ? 'bg-warning-100' : 'bg-success-100')">
-        <mat-icon [class]="'!text-5xl ' + resultColor">
+        <mat-icon style="width: auto; height: auto; font-size:38px;" [class]="resultColor">
           {{ iconName }}
         </mat-icon>
       </div>

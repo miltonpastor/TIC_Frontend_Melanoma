@@ -24,11 +24,11 @@ export class MelanomaResultComponent {
 
   get resultColor(): string {
     if (this.result === 'benign') {
-      return 'text-success-600';
+      return '!text-success-600';
     } else if (this.result === 'melanoma') {
-      return 'text-warning-600';
+      return '!text-warning-600';
     }
-    return 'text-text-muted';
+    return '!text-text-muted';
   }
 
   get iconName(): string {
