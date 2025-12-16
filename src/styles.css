@@ -137,3 +137,8 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-primary-400);
 }
+
+body {
+  width: 100%;
+  overflow-x: hidden;
+}

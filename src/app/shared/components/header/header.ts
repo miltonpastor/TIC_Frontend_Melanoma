@@ -22,9 +22,14 @@ import { AuthService } from '../../../core/services/auth.service';
 })
 export class Header {
   title = 'Detector Melanoma';
+  isMenuOpen = false;
   private readonly authService = inject(AuthService);
 
   get isAuthenticated(): boolean {
     return this.authService.isAuthenticated();
+  }
+
+  toggleMenu() {
+    this.isMenuOpen = !this.isMenuOpen;
   }
 }

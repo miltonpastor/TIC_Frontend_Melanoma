@@ -1,44 +1,68 @@
 <header class="bg-primary-500 text-white shadow-lg sticky top-0 z-50">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-16">
-      <!-- Logo y navegación -->
-      <div class="flex items-center gap-8">
-        <a [routerLink]="isAuthenticated ? '/app/main-menu' : '/'"
-          class="flex items-center gap-3 text-xl font-bold hover:opacity-90 transition-opacity">
-          <img src="img/logo.png" alt="Logo MelanomaDetect" class="h-14 w-auto">
-          <span class="hidden sm:inline">
-            <span class="text-white">Melanoma</span><span class="text-emerald-300">Detect</span>
-          </span>
+  <div class="max-w-7xl 2xl:max-w-450 mx-auto px-3 sm:px-4 lg:px-8">
+
+    <div class="relative flex items-center justify-between h-14 sm:h-16 lg:h-18">
+
+      <a [routerLink]="isAuthenticated ? '/app/main-menu' : '/'"
+        class="flex items-center gap-2 sm:gap-3 text-base sm:text-xl font-bold hover:opacity-90 transition-opacity flex-shrink-0 z-10">
+        <img src="img/logo.png" alt="Logo MelanomaDetect" class="h-10 sm:h-12 lg:h-14 w-auto">
+        <span class="hidden md:inline">
+          <span class="text-white">Melanoma</span><span class="text-secondary-100">Detect</span>
+        </span>
+      </a>
+
+      <nav class="hidden lg:flex absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 items-center gap-6 xl:gap-8">
+        <a [routerLink]="isAuthenticated ? '/app/main-menu' : '/'" routerLinkActive="!text-white !border-white"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="text-white/90 hover:text-white font-medium transition-colors duration-200 py-2 border-b-2 border-transparent hover:border-white/50 whitespace-nowrap">
+          {{ isAuthenticated ? 'Menú Principal' : 'Inicio' }}
         </a>
+        <a routerLink="/about" routerLinkActive="!text-white !border-white"
+          class="text-white/90 hover:text-white font-medium transition-colors duration-200 py-2 border-b-2 border-transparent hover:border-white/50 whitespace-nowrap">
+          Acerca de
+        </a>
+      </nav>
 
-        <nav class="hidden md:flex items-center gap-6">
-          <a [routerLink]="isAuthenticated ? '/app/main-menu' : '/'" routerLinkActive="!text-white !border-white"
-            [routerLinkActiveOptions]="{ exact: true }"
-            class="text-white/90 hover:text-white font-medium transition-colors duration-200 py-2 border-b-2 border-transparent hover:border-white/50">
-            {{ isAuthenticated ? 'Menú Principal' : 'Inicio' }}
-          </a>
-          <a routerLink="/about" routerLinkActive="!text-white !border-white"
-            class="text-white/90 hover:text-white font-medium transition-colors duration-200 py-2 border-b-2 border-transparent hover:border-white/50">
-            Acerca de
-          </a>
-        </nav>
-      </div>
-
-      <!-- Botones de autenticación -->
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0 z-10">
         @if (!isAuthenticated) {
-        <a routerLink="/auth/login"
-          class="text-white/90 hover:text-white font-medium px-4 py-2 rounded-lg transition-all duration-200 hover:bg-white/10">
-          Iniciar Sesión
-        </a>
-        <a routerLink="/auth/register"
-          class="bg-white text-primary-500 font-semibold px-5 py-2 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 hover:bg-white/95">
-          Registrarse
-        </a>
+        <div class="flex items-center gap-1.5 sm:gap-3">
+          <a routerLink="/auth/login"
+            class="text-white/90 hover:text-white font-medium px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg text-sm sm:text-base transition-all duration-200 hover:bg-white/10 whitespace-nowrap">
+            Iniciar Sesión
+          </a>
+          <a routerLink="/auth/register"
+            class="bg-white text-primary-500 font-semibold px-3 sm:px-5 py-1.5 sm:py-2 rounded-lg text-sm sm:text-base shadow-md hover:shadow-lg transition-all duration-200 hover:bg-white/95 whitespace-nowrap">
+            Registrarse
+          </a>
+        </div>
         } @else {
         <app-user-menu></app-user-menu>
         }
+
+        <button type="button"
+          class="lg:hidden ml-2 p-2 rounded-lg hover:bg-white/10 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-white/50"
+          aria-label="Menú de navegación" aria-expanded="false"
+          (click)="toggleMenu()"
+          [attr.aria-expanded]="isMenuOpen">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
       </div>
     </div>
+
+    <nav [class.hidden]="!isMenuOpen" class="lg:hidden border-t border-white/10 py-3">
+      <div class="flex flex-col gap-1">
+        <a [routerLink]="isAuthenticated ? '/app/main-menu' : '/'" routerLinkActive="bg-white/20"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="text-white/90 hover:text-white hover:bg-white/10 font-medium px-4 py-3 rounded-lg transition-all duration-200">
+          {{ isAuthenticated ? 'Menú Principal' : 'Inicio' }}
+        </a>
+        <a routerLink="/about" routerLinkActive="bg-white/20"
+          class="text-white/90 hover:text-white hover:bg-white/10 font-medium px-4 py-3 rounded-lg transition-all duration-200">
+          Acerca de
+        </a>
+      </div>
+    </nav>
   </div>
 </header>

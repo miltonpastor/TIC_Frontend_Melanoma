@@ -18,17 +18,21 @@
       @if (!modelType) {
       <mat-icon matPrefix class="!text-text-muted">psychology</mat-icon>
       }
-      <mat-select [(ngModel)]="modelType">
+      <mat-select [(ngModel)]="modelType" #modelSelectRef="ngModel" required>
         <mat-select-trigger>
           @if (modelType === 'cnn') {
-          <span class="flex items-center gap-2">
-            <mat-icon class="!text-primary-400 !text-[20px] !w-5 !h-5">hub</mat-icon>
-            CNN (Red Neuronal Convolucional)
+          <span class="flex items-center gap-2 ">
+            <mat-icon class="!text-primary-400 !text-[20px] !w-5 !h-5 flex-shrink-0">hub</mat-icon>
+            <span class="truncate">
+              CNN (Red Neuronal Convolucional)
+            </span>
           </span>
           } @else {
           <span class="flex items-center gap-2">
-            <mat-icon class="!text-secondary-400 !text-[20px] !w-5 !h-5">auto_awesome</mat-icon>
-            Transformers
+            <mat-icon class="!text-secondary-400 !text-[20px] !w-5 !h-5 flex-shrink-0">auto_awesome</mat-icon>
+            <span class="truncate">
+              Transformers
+            </span>
           </span>
           }
         </mat-select-trigger>
@@ -41,6 +45,7 @@
           Transformers
         </mat-option>
       </mat-select>
+      <mat-error>Seleccione un modelo de análisis</mat-error>
     </mat-form-field>
   </div>
 
