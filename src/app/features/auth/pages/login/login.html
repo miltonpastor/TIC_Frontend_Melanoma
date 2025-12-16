@@ -53,8 +53,10 @@
         <!-- Estado de error -->
         @if (status === 'failed') {
         <div class="bg-error-50 border border-error-200 rounded-xl p-4">
-          <div class="flex items-start gap-3">
-            <mat-icon class="text-error-500 !text-xl">error_outline</mat-icon>
+          <div class="flex items-start gap-4 sm:gap-3">
+            <div>
+              <mat-icon class="!text-error-500">error_outline</mat-icon>
+            </div>
             <div>
               <h3 class="text-sm font-semibold text-error-700">Algo salió mal</h3>
               <p class="text-sm text-error-600 mt-1">{{ statusMessage }}</p>

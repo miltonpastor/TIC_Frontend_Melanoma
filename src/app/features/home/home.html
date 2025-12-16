@@ -1,8 +1,8 @@
-<div class="min-h-screen bg-background">
+<div class="min-h-screen min-w-screen bg-background">
   <!-- Hero Section -->
   <section
     class="py-20 md:py-28 px-4 pb-32 md:pb-40 lg:pb-48 bg-gradient-to-br from-primary-500 via-primary-400 to-accent-200 relative overflow-hidden">
-    <div class="max-w-7xl mx-auto">
+    <div class="max-w-7xl 2xl:max-w-450 mx-auto">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         <!-- Texto Principal -->
         <div class="text-center lg:text-left">
@@ -47,13 +47,10 @@
       </div>
     </div>
 
-    <!-- Wave Divider Mejorado (más abajo) -->
+    <!-- Wave Divider -->
     <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-[0]">
-      <svg
-        class="relative block w-full h-[120px] md:h-[160px] lg:h-[200px]"
-        viewBox="0 0 1440 320"
-        preserveAspectRatio="none"
-        xmlns="http://www.w3.org/2000/svg">
+      <svg class="relative block w-full h-[120px] md:h-[160px] lg:h-[200px]" viewBox="0 0 1440 320"
+        preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
 
         <defs>
           <!-- Gradiente principal más suave -->
@@ -90,21 +87,30 @@
 
 
   <!-- Stats Section -->
-  <section class="md:py-16 px-4 bg-white relative">
+  <section class="py-8 md:py-16 px-4 bg-white relative">
     <div class="max-w-7xl mx-auto">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div
-          class="bg-surface rounded-2xl shadow-lg p-8 text-center border border-gray-300 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
-          <div class="inline-flex items-center justify-center w-16 h-16 bg-primary-100 rounded-full mb-4">
-            <mat-icon style="width: auto; height: auto; font-size:38px;">psychology</mat-icon>
+        <div class="group bg-surface rounded-2xl shadow-lg p-8 text-center border border-gray-300
+           hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+          <div class="inline-flex items-center justify-center w-16 h-16 bg-primary-100 rounded-full mb-4
+             transition-all duration-300
+             group-hover:bg-primary-200 group-hover:scale-110">
+            <mat-icon style="width: auto; height: auto; font-size:38px;">
+              psychology
+            </mat-icon>
           </div>
-          <h3 class="text-4xl font-bold text-primary-500 mb-2">90%+</h3>
-          <p class="text-text-secondary font-medium">Precisión del Modelo IA</p>
+          <h3 class="text-4xl font-bold text-primary-500 mb-2 transition-colors duration-300">
+            90%+
+          </h3>
+          <p class="text-text-secondary font-medium">
+            Precisión del Modelo IA
+          </p>
+
         </div>
 
         <div
-          class="bg-surface rounded-2xl shadow-lg p-8 text-center border border-gray-300 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
-          <div class="inline-flex items-center justify-center w-16 h-16 bg-secondary-100 rounded-full mb-4">
+          class="group bg-surface rounded-2xl shadow-lg p-8 text-center border border-gray-300 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+          <div class="inline-flex items-center justify-center w-16 h-16 bg-secondary-100  group-hover:bg-secondary-200 rounded-full mb-4 group-hover:scale-110 transition-all duration-300">
             <mat-icon style="width: auto; height: auto; font-size:38px;">schedule</mat-icon>
           </div>
           <h3 class="text-4xl font-bold text-secondary-500 mb-2">&lt;5s</h3>
@@ -112,8 +118,8 @@
         </div>
 
         <div
-          class="bg-surface rounded-2xl shadow-lg p-8 text-center border border-gray-300 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
-          <div class="inline-flex items-center justify-center w-16 h-16 bg-accent-100 rounded-full mb-4">
+          class="group bg-surface rounded-2xl shadow-lg p-8 text-center border border-gray-300 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+          <div class="inline-flex items-center justify-center w-16 h-16 bg-accent-100 rounded-full mb-4 group-hover:bg-accent-200 group-hover:scale-110 transition-all duration-300 ">
             <mat-icon style="width: auto; height: auto; font-size:38px;">verified_user</mat-icon>
           </div>
           <h3 class="text-4xl font-bold text-accent-600 mb-2">100%</h3>
@@ -138,7 +144,7 @@
   </div>
 
   <!-- How it Works Section -->
-  <section class="md:py-16 px-4 bg-slate-100 relative">
+  <section class="py-8 md:py-16 px-4 bg-slate-100 relative">
 
     <div class="max-w-7xl mx-auto">
       <div class="text-center mb-16">
@@ -226,7 +232,7 @@
   </div>
 
   <!-- Features Section -->
-  <section class="md:py-16 px-4 bg-gradient-to-b bg-white relative">
+  <section class="py-8 md:py-16 px-4 bg-gradient-to-b bg-white relative">
     <div class="max-w-7xl mx-auto">
       <div class="text-center mb-16">
         <h2 class="text-3xl md:text-4xl font-bold text-text-primary mb-4">Características Principales</h2>
@@ -240,7 +246,7 @@
           <div class="flex flex-col items-center text-center">
             <div
               class="w-16 h-16 bg-primary-100 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary-200 group-hover:scale-110 transition-all duration-300">
-              <mat-icon class="!text-primary-500" style="width: auto; height: auto; font-size:32px;">science</mat-icon>
+              <mat-icon style="width: auto; height: auto; font-size:32px;">science</mat-icon>
             </div>
             <h3 class="text-xl font-semibold text-text-primary mb-3">Modelos de Deep Learning</h3>
             <p class="text-text-secondary leading-relaxed">
@@ -256,7 +262,7 @@
           <div class="flex flex-col items-center text-center">
             <div
               class="w-16 h-16 bg-accent-100 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-accent-200 group-hover:scale-110 transition-all duration-300">
-              <mat-icon class="!text-accent-600" style="width: auto; height: auto; font-size:32px;">security</mat-icon>
+              <mat-icon style="width: auto; height: auto; font-size:32px;">security</mat-icon>
             </div>
             <h3 class="text-xl font-semibold text-text-primary mb-3">Seguridad y Privacidad</h3>
             <p class="text-text-secondary leading-relaxed">
@@ -272,7 +278,7 @@
           <div class="flex flex-col items-center text-center">
             <div
               class="w-16 h-16 bg-secondary-100 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-secondary-200 group-hover:scale-110 transition-all duration-300">
-              <mat-icon class="!text-secondary-500" style="width: auto; height: auto; font-size:32px;">speed</mat-icon>
+              <mat-icon style="width: auto; height: auto; font-size:32px;">speed</mat-icon>
             </div>
             <h3 class="text-xl font-semibold text-text-primary mb-3">Resultados Instantáneos</h3>
             <p class="text-text-secondary leading-relaxed">
@@ -300,14 +306,14 @@
   </div>
 
   <!-- Technology Section -->
-  <section class="md:py-16 px-4 bg-slate-100 relative">
+  <section class="py-8 md:py-16 px-4 bg-slate-100 relative">
     <div class="max-w-7xl mx-auto">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         <!-- Imagen de Tecnología -->
         <div class="order-2 lg:order-1">
           <div class="relative w-full max-w-2xl mx-auto">
             <!-- Imagen -->
-            <img src="img/Image_fx (3)-Photoroom.png" alt="Tecnología de Inteligencia Artificial"
+            <img src="img/IA.png" alt="Tecnología de Inteligencia Artificial"
               class="w-full h-auto object-contain scale-110" />
           </div>
         </div>

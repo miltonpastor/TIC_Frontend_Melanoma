@@ -3,8 +3,9 @@
     [class]="'flex items-center gap-2 px-5 py-3 rounded-xl font-medium transition-all duration-200 ' +
                  (selectedOption === 'upload'
                    ? 'bg-primary-500 text-white shadow-md'
-                   : 'bg-surface text-text-secondary border border-gray-200 hover:border-primary-300 hover:bg-primary-50')">
-    <mat-icon class="!text-xl">cloud_upload</mat-icon>
+                   : 'bg-surface text-text-secondary border border-gray-200 hover:border-primary-300 hover:bg-primary-50')"
+                   >
+    <mat-icon>cloud_upload</mat-icon>
     Subir Imagen
   </button>
 
@@ -13,7 +14,7 @@
                  (selectedOption === 'paste'
                    ? 'bg-primary-500 text-white shadow-md'
                    : 'bg-surface text-text-secondary border border-gray-200 hover:border-primary-300 hover:bg-primary-50')">
-    <mat-icon class="!text-xl">content_paste</mat-icon>
+    <mat-icon>content_paste</mat-icon>
     Pegar Imagen
   </button>
 
@@ -22,7 +23,7 @@
                  (selectedOption === 'camera'
                    ? 'bg-primary-500 text-white shadow-md'
                    : 'bg-surface text-text-secondary border border-gray-200 hover:border-primary-300 hover:bg-primary-50')">
-    <mat-icon class="!text-xl">camera_alt</mat-icon>
+    <mat-icon>camera_alt</mat-icon>
     Tomar Foto
   </button>
 </div>
