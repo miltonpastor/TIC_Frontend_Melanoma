@@ -1,187 +1,197 @@
 <div class="max-w-6xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
   <!-- Header Section -->
   <div class="text-center mb-12">
-    <h1 class="text-4xl font-bold mb-4">Acerca de la Aplicación</h1>
-    <p class="text-xl text-gray-600">Sistema de Detección de Melanoma mediante Inteligencia Artificial</p>
+    <h1 class="text-3xl md:text-4xl font-bold text-text-primary mb-4">Acerca de la Aplicación</h1>
+    <p class="text-lg text-text-secondary max-w-2xl mx-auto">Sistema de Detección de Melanoma mediante Inteligencia
+      Artificial</p>
   </div>
 
   <!-- Purpose Section -->
-  <mat-card class="mb-6">
-    <mat-card-header>
-      <mat-card-title>
-        <h2 class="text-2xl font-semibold mb-2">Propósito de la Aplicación</h2>
-      </mat-card-title>
-    </mat-card-header>
-    <mat-card-content>
-      <p class="text-base leading-relaxed">
-        Esta aplicación tiene como objetivo principal proporcionar una herramienta de apoyo para la detección
-        temprana de melanoma mediante el análisis de imágenes dermatológicas utilizando técnicas avanzadas de
-        inteligencia artificial y aprendizaje profundo. Busca facilitar el proceso de identificación de lesiones
-        cutáneas sospechosas, ofreciendo un análisis preliminar que puede ayudar en la toma de decisiones médicas.
-      </p>
-    </mat-card-content>
-  </mat-card>
-
+  <div class="bg-surface rounded-2xl shadow-lg border border-gray-100 p-8 mb-6">
+    <div class="flex items-center gap-4 mb-4">
+      <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center flex-shrink-0">
+        <mat-icon>gps_fixed</mat-icon>
+      </div>
+      <h2 class="text-2xl font-bold text-text-primary">Propósito de la Aplicación</h2>
+    </div>
+    <p class="text-text-secondary leading-relaxed">
+      Esta aplicación tiene como objetivo principal proporcionar una herramienta de apoyo para la detección
+      temprana de melanoma mediante el análisis de imágenes dermatológicas utilizando técnicas avanzadas de
+      inteligencia artificial y aprendizaje profundo. Busca facilitar el proceso de identificación de lesiones
+      cutáneas sospechosas, ofreciendo un análisis preliminar que puede ayudar en la toma de decisiones médicas.
+    </p>
+  </div>
 
   <!-- Team Section -->
-  <mat-card class="mb-6">
-    <mat-card-header>
-      <mat-card-title>
-        <h2 class="text-2xl font-semibold mb-2">Autores y Colaboradores</h2>
-      </mat-card-title>
-    </mat-card-header>
-    <mat-card-content>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-4">
-        <div class="text-center p-4 border rounded-lg">
-          <div class="w-24 h-24 rounded-full bg-gray-200 mx-auto mb-3 flex items-center justify-center">
-            <span class="text-3xl font-bold text-gray-400">MP</span>
-          </div>
-          <h3 class="font-semibold text-lg">Milton Pástor</h3>
-          <p class="text-sm text-gray-600">Estudiante</p>
-        </div>
-
-        <div class="text-center p-4 border rounded-lg">
-          <div class="w-24 h-24 rounded-full bg-gray-200 mx-auto mb-3 flex items-center justify-center">
-            <span class="text-3xl font-bold text-gray-400">EA</span>
-          </div>
-          <h3 class="font-semibold text-lg">Eddy Arias</h3>
-          <p class="text-sm text-gray-600">Estudiante</p>
-        </div>
-
-        <div class="text-center p-4 border rounded-lg">
-          <div class="w-24 h-24 rounded-full bg-gray-200 mx-auto mb-3 flex items-center justify-center">
-            <span class="text-3xl font-bold text-gray-400">ML</span>
-          </div>
-          <h3 class="font-semibold text-lg">Mauricio Loachamin</h3>
-          <p class="text-sm text-gray-600">Tutor</p>
-        </div>
+  <div class="bg-surface rounded-2xl shadow-lg border border-gray-100 p-8 mb-6">
+    <div class="flex items-center gap-4 mb-6">
+      <div class="w-12 h-12 bg-secondary-100 rounded-xl flex items-center justify-center flex-shrink-0">
+        <mat-icon>group</mat-icon>
       </div>
-    </mat-card-content>
-  </mat-card>
+      <h2 class="text-2xl font-bold text-text-primary">Autores y Colaboradores</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="text-center p-6 bg-background rounded-xl border border-gray-100 hover:shadow-md transition-all">
+        <div class="w-20 h-20 rounded-full bg-primary-100 mx-auto mb-4 flex items-center justify-center">
+          <span class="text-2xl font-bold text-primary-500">MP</span>
+        </div>
+        <h3 class="font-semibold text-lg text-text-primary">Milton Pástor</h3>
+        <p class="text-sm text-text-muted">Estudiante</p>
+      </div>
+
+      <div class="text-center p-6 bg-background rounded-xl border border-gray-100 hover:shadow-md transition-all">
+        <div class="w-20 h-20 rounded-full bg-secondary-100 mx-auto mb-4 flex items-center justify-center">
+          <span class="text-2xl font-bold text-secondary-500">EA</span>
+        </div>
+        <h3 class="font-semibold text-lg text-text-primary">Eddy Arias</h3>
+        <p class="text-sm text-text-muted">Estudiante</p>
+      </div>
+
+      <div class="text-center p-6 bg-background rounded-xl border border-gray-100 hover:shadow-md transition-all">
+        <div class="w-20 h-20 rounded-full bg-accent-100 mx-auto mb-4 flex items-center justify-center">
+          <span class="text-2xl font-bold text-accent-600">ML</span>
+        </div>
+        <h3 class="font-semibold text-lg text-text-primary">Mauricio Loachamin</h3>
+        <p class="text-sm text-text-muted">Tutor</p>
+      </div>
+    </div>
+  </div>
 
   <!-- Institution Section -->
-  <mat-card class="mb-6">
-    <mat-card-header>
-      <mat-card-title>
-        <h2 class="text-2xl font-semibold mb-2">Institución</h2>
-      </mat-card-title>
-    </mat-card-header>
-    <mat-card-content>
-      <div class="flex items-center justify-center p-6">
-        <div class="text-center max-w-2xl">
-          <div class="mb-4 text-center">
-            <img src="img/Escuela_Politécnica_Nacional.png" alt="Logo Escuela Politécnica Nacional"
-              class="h-24 w-auto mx-auto">
-          </div>
-          <h3 class="text-xl font-semibold mb-2">Escuela Politécnica Nacional (EPN)</h3>
-          <p class="text-base mb-2">Trabajo de Integración Curricular</p>
-          <p class="text-sm text-gray-600">
-            Este proyecto ha sido desarrollado como parte del trabajo de titulación en la
-            Escuela Politécnica Nacional, una de las instituciones de educación superior más
-            prestigiosas del Ecuador.
-          </p>
-        </div>
+  <div class="bg-surface rounded-2xl shadow-lg border border-gray-100 p-8 mb-6">
+    <div class="flex items-center gap-4 mb-6">
+      <div class="w-12 h-12 bg-accent-100 rounded-xl flex items-center justify-center flex-shrink-0">
+        <mat-icon>school</mat-icon>
       </div>
-    </mat-card-content>
-  </mat-card>
+      <h2 class="text-2xl font-bold text-text-primary">Institución</h2>
+    </div>
+    <div class="flex flex-col md:flex-row items-center gap-8 p-6 bg-background rounded-xl">
+      <img src="img/Escuela_Politécnica_Nacional.png" alt="Logo Escuela Politécnica Nacional" class="h-24 w-auto">
+      <div class="text-center md:text-left">
+        <h3 class="text-xl font-semibold text-text-primary mb-2">Escuela Politécnica Nacional (EPN)</h3>
+        <p class="text-base text-text-secondary mb-2">Trabajo de Integración Curricular</p>
+        <p class="text-sm text-text-muted">
+          Este proyecto ha sido desarrollado como parte del trabajo de titulación en la
+          Escuela Politécnica Nacional, una de las instituciones de educación superior más
+          prestigiosas del Ecuador.
+        </p>
+      </div>
+    </div>
+  </div>
 
   <!-- Version Section -->
-  <mat-card class="mb-6">
-    <mat-card-header>
-      <mat-card-title>
-        <h2 class="text-2xl font-semibold mb-2">Información de Versión</h2>
-      </mat-card-title>
-    </mat-card-header>
-    <mat-card-content>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="flex justify-between p-3 bg-gray-50 rounded">
-          <span class="font-semibold">Versión:</span>
-          <span>1.0.0</span>
-        </div>
-        <div class="flex justify-between p-3 bg-gray-50 rounded">
-          <span class="font-semibold">Fecha de Lanzamiento:</span>
-          <span>Noviembre 2025</span>
-        </div>
+  <div class="bg-surface rounded-2xl shadow-lg border border-gray-100 p-8 mb-6">
+    <div class="flex items-center gap-4 mb-6">
+      <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center flex-shrink-0">
+        <mat-icon class="text-primary-500">info</mat-icon>
       </div>
-    </mat-card-content>
-  </mat-card>
+      <h2 class="text-2xl font-bold text-text-primary">Información de Versión</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="flex justify-between items-center p-4 bg-background rounded-xl">
+        <span class="font-semibold text-text-primary">Versión:</span>
+        <span class="bg-primary-100 text-primary-600 px-3 py-1 rounded-full text-sm font-medium">1.0.0</span>
+      </div>
+      <div class="flex justify-between items-center p-4 bg-background rounded-xl">
+        <span class="font-semibold text-text-primary">Fecha de Lanzamiento:</span>
+        <span class="text-text-secondary">Noviembre 2025</span>
+      </div>
+    </div>
+  </div>
 
   <!-- Legal Notice Section -->
-  <mat-card class="mb-6">
-    <mat-card-header>
-      <mat-card-title>
-        <h2 class="text-2xl font-semibold mb-2">Aviso Legal y Advertencias</h2>
-      </mat-card-title>
-    </mat-card-header>
-    <mat-card-content>
-      <div class="space-y-4">
-        <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4">
-          <h3 class="font-semibold mb-2 flex items-center">
-            <mat-icon class="mr-2">warning</mat-icon>
-            Advertencia Importante
-          </h3>
-          <p class="text-sm">
-            Esta aplicación es una herramienta de apoyo diagnóstico y <strong>NO sustituye</strong>
-            el criterio médico profesional. Los resultados proporcionados deben ser interpretados
-            únicamente por personal médico calificado.
+  <div class="bg-surface rounded-2xl shadow-lg border border-gray-100 p-8 mb-6">
+    <div class="flex items-center gap-4 mb-6">
+      <div class="w-12 h-12 bg-warning-100 rounded-xl flex items-center justify-center flex-shrink-0">
+        <mat-icon>gavel</mat-icon>
+      </div>
+      <h2 class="text-2xl font-bold text-text-primary">Aviso Legal y Advertencias</h2>
+    </div>
+    <div class="space-y-6">
+      <!-- Warning Banner -->
+      <div class="bg-warning-50 border-l-4 border-warning-400 p-5 rounded-r-xl">
+        <h3 class="font-semibold mb-2 flex gap-2 text-warning-700">
+          <mat-icon>warning</mat-icon>
+          Advertencia Importante
+        </h3>
+        <p class="text-sm text-warning-700">
+          Esta aplicación es una herramienta de apoyo diagnóstico y <strong>NO sustituye</strong>
+          el criterio médico profesional. Los resultados proporcionados deben ser interpretados
+          únicamente por personal médico calificado.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-4 bg-background rounded-xl border border-gray-100">
+          <h4 class="font-semibold mb-2 text-text-primary flex items-center gap-2">
+            <mat-icon>verified_user</mat-icon>
+            Uso Responsable
+          </h4>
+          <p class="text-sm text-text-muted">
+            Esta herramienta está diseñada para asistir en el proceso de detección, pero no debe
+            utilizarse como única base para un diagnóstico definitivo. Siempre consulte con un
+            dermatólogo certificado para cualquier evaluación médica.
           </p>
         </div>
 
-        <div class="space-y-3 text-sm">
-          <div>
-            <h4 class="font-semibold mb-1">Uso Responsable</h4>
-            <p>
-              Esta herramienta está diseñada para asistir en el proceso de detección, pero no debe
-              utilizarse como única base para un diagnóstico definitivo. Siempre consulte con un
-              dermatólogo certificado para cualquier evaluación médica.
-            </p>
-          </div>
+        <div class="p-4 bg-background rounded-xl border border-gray-100">
+          <h4 class="font-semibold mb-2 text-text-primary flex items-center gap-2">
+            <mat-icon>tune</mat-icon>
+            Limitaciones del Sistema
+          </h4>
+          <p class="text-sm text-text-muted">
+            Los modelos de IA han sido entrenados con conjuntos de datos específicos y pueden tener
+            limitaciones en ciertas condiciones de imagen. La precisión puede variar según la calidad de la imagen y
+            otros factores.
+          </p>
+        </div>
 
-          <div>
-            <h4 class="font-semibold mb-1">Limitaciones del Sistema</h4>
-            <p>
-              Los modelos de IA han sido entrenados con conjuntos de datos específicos y pueden tener
-              limitaciones en ciertas condiciones de imagen. La precisión puede variar según la calidad de la imagen y otros factores.
-            </p>
-          </div>
+        <div class="p-4 bg-background rounded-xl border border-gray-100">
+          <h4 class="font-semibold mb-2 text-text-primary flex items-center gap-2">
+            <mat-icon>security</mat-icon>
+            Privacidad y Confidencialidad
+          </h4>
+          <p class="text-sm text-text-muted">
+            Las imágenes y datos procesados son tratados con estricta confidencialidad conforme a
+            las regulaciones de protección de datos personales. Los usuarios son responsables de
+            asegurar que cuentan con el consentimiento apropiado para el uso de imágenes médicas.
+          </p>
+        </div>
 
-          <div>
-            <h4 class="font-semibold mb-1">Privacidad y Confidencialidad</h4>
-            <p>
-              Las imágenes y datos procesados son tratados con estricta confidencialidad conforme a
-              las regulaciones de protección de datos personales. Los usuarios son responsables de
-              asegurar que cuentan con el consentimiento apropiado para el uso de imágenes médicas.
-            </p>
-          </div>
-
-          <div>
-            <h4 class="font-semibold mb-1">Propósito Académico e Investigativo</h4>
-            <p>
-              Este proyecto se desarrolla con fines académicos y de investigación en el ámbito de la
-              aplicación de inteligencia artificial en la medicina. Su uso en entornos clínicos debe
-              seguir protocolos y aprobaciones institucionales correspondientes.
-            </p>
-          </div>
-
-          <div>
-            <h4 class="font-semibold mb-1">Exención de Responsabilidad</h4>
-            <p>
-              Los desarrolladores y la institución académica no se responsabilizan por decisiones
-              médicas tomadas basándose únicamente en los resultados de esta aplicación. El usuario
-              acepta que el uso de esta herramienta es bajo su propia responsabilidad y siempre debe
-              complementarse con evaluación médica profesional.
-            </p>
-          </div>
+        <div class="p-4 bg-background rounded-xl border border-gray-100">
+          <h4 class="font-semibold mb-2 text-text-primary flex items-center gap-2">
+            <mat-icon>science</mat-icon>
+            Propósito Académico
+          </h4>
+          <p class="text-sm text-text-muted">
+            Este proyecto se desarrolla con fines académicos y de investigación en el ámbito de la
+            aplicación de inteligencia artificial en la medicina. Su uso en entornos clínicos debe
+            seguir protocolos y aprobaciones institucionales correspondientes.
+          </p>
         </div>
       </div>
-    </mat-card-content>
-  </mat-card>
+
+      <div class="p-4 bg-primary-50 rounded-xl border border-primary-200">
+        <h4 class="font-semibold mb-2 text-primary-700 flex gap-2">
+          <mat-icon>info</mat-icon>
+          Exención de Responsabilidad
+        </h4>
+        <p class="text-sm text-primary-700">
+          Los desarrolladores y la institución académica no se responsabilizan por decisiones
+          médicas tomadas basándose únicamente en los resultados de esta aplicación. El usuario
+          acepta que el uso de esta herramienta es bajo su propia responsabilidad y siempre debe
+          complementarse con evaluación médica profesional.
+        </p>
+      </div>
+    </div>
+  </div>
 
   <!-- Contact/Support Section -->
-  <div class="text-center py-8">
-    <p class="text-sm text-gray-600">
+  <div class="text-center py-8 bg-gradient-to-r from-primary-50 to-accent-50 rounded-2xl">
+    <mat-icon style="width: auto; height: auto; font-size:38px;">contact_support</mat-icon>
+    <p class="text-text-secondary max-w-lg mx-auto">
       Para más información o consultas sobre este proyecto, contacte con el equipo de desarrollo a través de la
-      Escuela Politécnica Nacional.
+      <strong class="text-text-primary">Escuela Politécnica Nacional</strong>.
     </p>
   </div>
 </div>

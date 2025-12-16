@@ -1,7 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
-import { RouterLink } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { UserMenuComponent } from '../user-menu/user-menu';
 import { AuthService } from '../../../core/services/auth.service';
 
@@ -11,7 +12,9 @@ import { AuthService } from '../../../core/services/auth.service';
   imports: [
     MatToolbarModule,
     MatButtonModule,
+    MatIconModule,
     RouterLink,
+    RouterLinkActive,
     UserMenuComponent
   ],
   templateUrl: './header.html',
@@ -19,9 +22,9 @@ import { AuthService } from '../../../core/services/auth.service';
 })
 export class Header {
   title = 'Detector Melanoma';
-    private readonly authService = inject(AuthService);
+  private readonly authService = inject(AuthService);
 
-    get isAuthenticated(): boolean {
-        return this.authService.isAuthenticated();
-    }
+  get isAuthenticated(): boolean {
+    return this.authService.isAuthenticated();
+  }
 }

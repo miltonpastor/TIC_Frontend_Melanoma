@@ -1,13 +1,28 @@
-<div class="flex justify-center gap-4">
-    <button mat-raised-button [color]="selectedOption === 'upload' ? 'primary' : ''" (click)="selectOption('upload')">
-        Subir Imagen
-    </button>
+<div class="flex flex-wrap justify-center gap-3">
+  <button (click)="selectOption('upload')"
+    [class]="'flex items-center gap-2 px-5 py-3 rounded-xl font-medium transition-all duration-200 ' +
+                 (selectedOption === 'upload'
+                   ? 'bg-primary-500 text-white shadow-md'
+                   : 'bg-surface text-text-secondary border border-gray-200 hover:border-primary-300 hover:bg-primary-50')">
+    <mat-icon class="!text-xl">cloud_upload</mat-icon>
+    Subir Imagen
+  </button>
 
-    <button mat-raised-button [color]="selectedOption === 'paste' ? 'primary' : ''" (click)="selectOption('paste')">
-        Pegar Imagen
-    </button>
+  <button (click)="selectOption('paste')"
+    [class]="'flex items-center gap-2 px-5 py-3 rounded-xl font-medium transition-all duration-200 ' +
+                 (selectedOption === 'paste'
+                   ? 'bg-primary-500 text-white shadow-md'
+                   : 'bg-surface text-text-secondary border border-gray-200 hover:border-primary-300 hover:bg-primary-50')">
+    <mat-icon class="!text-xl">content_paste</mat-icon>
+    Pegar Imagen
+  </button>
 
-    <button mat-raised-button [color]="selectedOption === 'camera' ? 'primary' : ''" (click)="selectOption('camera')">
-        Tomar Imagen
-    </button>
+  <button (click)="selectOption('camera')"
+    [class]="'flex items-center gap-2 px-5 py-3 rounded-xl font-medium transition-all duration-200 ' +
+                 (selectedOption === 'camera'
+                   ? 'bg-primary-500 text-white shadow-md'
+                   : 'bg-surface text-text-secondary border border-gray-200 hover:border-primary-300 hover:bg-primary-50')">
+    <mat-icon class="!text-xl">camera_alt</mat-icon>
+    Tomar Foto
+  </button>
 </div>

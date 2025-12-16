@@ -1,25 +1,44 @@
-<mat-toolbar color="primary" class="shadow-md">
-  <div class="flex items-center justify-between w-full px-4">
-    <div class="flex items-center gap-4">
-      <span class="text-xl font-semibold">{{ title }}</span>
-      <nav class="flex gap-4 ml-8 text-base text-gray-700">
-        <a [routerLink]="isAuthenticated ? '/app/main-menu' : '/'" class="hover:text-black">
-          {{ isAuthenticated ? 'Menú Principal' : 'Inicio' }}
+<header class="bg-primary-500 text-white shadow-lg sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <!-- Logo y navegación -->
+      <div class="flex items-center gap-8">
+        <a [routerLink]="isAuthenticated ? '/app/main-menu' : '/'"
+          class="flex items-center gap-3 text-xl font-bold hover:opacity-90 transition-opacity">
+          <img src="img/logo.png" alt="Logo MelanomaDetect" class="h-14 w-auto">
+          <span class="hidden sm:inline">
+            <span class="text-white">Melanoma</span><span class="text-emerald-300">Detect</span>
+          </span>
         </a>
-        <a routerLink="/about" class="hover:text-black">Acerca de</a>
-      </nav>
-    </div>
-    <div class="flex items-center gap-2">
-      @if (!isAuthenticated) {
-      <button mat-button routerLink="/auth/login" class="!text-base">
-        Iniciar Sesión
-      </button>
-      <button mat-raised-button routerLink="/auth/register" class="!text-base">
-        Registrarse
-      </button>
-      } @else {
-      <app-user-menu></app-user-menu>
-      }
+
+        <nav class="hidden md:flex items-center gap-6">
+          <a [routerLink]="isAuthenticated ? '/app/main-menu' : '/'" routerLinkActive="!text-white !border-white"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="text-white/90 hover:text-white font-medium transition-colors duration-200 py-2 border-b-2 border-transparent hover:border-white/50">
+            {{ isAuthenticated ? 'Menú Principal' : 'Inicio' }}
+          </a>
+          <a routerLink="/about" routerLinkActive="!text-white !border-white"
+            class="text-white/90 hover:text-white font-medium transition-colors duration-200 py-2 border-b-2 border-transparent hover:border-white/50">
+            Acerca de
+          </a>
+        </nav>
+      </div>
+
+      <!-- Botones de autenticación -->
+      <div class="flex items-center gap-3">
+        @if (!isAuthenticated) {
+        <a routerLink="/auth/login"
+          class="text-white/90 hover:text-white font-medium px-4 py-2 rounded-lg transition-all duration-200 hover:bg-white/10">
+          Iniciar Sesión
+        </a>
+        <a routerLink="/auth/register"
+          class="bg-white text-primary-500 font-semibold px-5 py-2 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 hover:bg-white/95">
+          Registrarse
+        </a>
+        } @else {
+        <app-user-menu></app-user-menu>
+        }
+      </div>
     </div>
   </div>
-</mat-toolbar>
+</header>

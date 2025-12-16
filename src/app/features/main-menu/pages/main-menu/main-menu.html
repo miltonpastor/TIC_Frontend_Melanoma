@@ -1,38 +1,73 @@
-<div class="container mx-auto p-8">
+<div class="container mx-auto px-4 py-8 max-w-4xl">
+  <!-- Header Section -->
+  <div class="text-center mb-8">
+    <h1 class="text-2xl md:text-3xl font-bold text-text-primary mb-2">Análisis de Melanoma</h1>
+    <p class="text-text-secondary">Sube una imagen para obtener un análisis preliminar</p>
+  </div>
+
   <!-- Botones de opciones -->
-  <div class="mb-8">
+  <div class="mb-6">
     <app-upload-options [selectedOption]="selectedOption" (optionSelected)="onOptionSelected($event)">
     </app-upload-options>
   </div>
 
-  <mat-form-field class="w-full">
-    <mat-label>Modelo de análisis</mat-label>
-    <mat-select [(ngModel)]="modelType">
-      <mat-option value="cnn">CNN</mat-option>
-      <mat-option value="transformers">Transformers</mat-option>
-    </mat-select>
-  </mat-form-field>
+  <!-- Selector de modelo -->
+  <div class="bg-surface rounded-xl shadow-md p-4 mb-6 border border-gray-100">
+    <mat-form-field class="w-full" appearance="outline">
+      <mat-label>Modelo de análisis</mat-label>
+      @if (!modelType) {
+      <mat-icon matPrefix class="!text-text-muted">psychology</mat-icon>
+      }
+      <mat-select [(ngModel)]="modelType">
+        <mat-select-trigger>
+          @if (modelType === 'cnn') {
+          <span class="flex items-center gap-2">
+            <mat-icon class="!text-primary-400 !text-[20px] !w-5 !h-5">hub</mat-icon>
+            CNN (Red Neuronal Convolucional)
+          </span>
+          } @else {
+          <span class="flex items-center gap-2">
+            <mat-icon class="!text-secondary-400 !text-[20px] !w-5 !h-5">auto_awesome</mat-icon>
+            Transformers
+          </span>
+          }
+        </mat-select-trigger>
+        <mat-option value="cnn">
+          <mat-icon class="!text-primary-400">hub</mat-icon>
+          CNN (Red Neuronal Convolucional)
+        </mat-option>
+        <mat-option value="transformers">
+          <mat-icon class="!text-secondary-400">auto_awesome</mat-icon>
+          Transformers
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
 
-  <!-- Cuadro central -->
-  <mat-card class="flex items-center justify-center relative" style="min-height: 400px;">
-    @if (isLoading) {
-    <div class="flex flex-col items-center gap-4">
-      <mat-spinner></mat-spinner>
-      <p class="text-gray-600">Procesando imagen...</p>
+  <!-- Cuadro central de carga -->
+  <div class="bg-surface rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
+    <div class="flex items-center justify-center relative min-h-[400px] p-6">
+      @if (isLoading) {
+      <div class="flex flex-col items-center gap-4">
+        <mat-spinner diameter="56" class="!text-primary-500"></mat-spinner>
+        <p class="text-text-secondary font-medium">Procesando imagen...</p>
+        <p class="text-text-muted text-sm">Esto puede tardar unos segundos</p>
+      </div>
+      }
+
+      @if (!isLoading && imagePreview) {
+      <app-image-preview [imagePreview]="imagePreview" (analyze)="uploadImage()" (cancelPreview)="resetUpload()">
+      </app-image-preview>
+      }
+
+      @if (!isLoading && !imagePreview) {
+      <app-image-upload-zone [selectedOption]="selectedOption" (fileSelected)="onFileSelected($event)">
+      </app-image-upload-zone>
+      }
     </div>
-    }
+  </div>
 
-    @if (!isLoading && imagePreview) {
-    <app-image-preview [imagePreview]="imagePreview" (analyze)="uploadImage()" (cancelPreview)="resetUpload()">
-    </app-image-preview>
-    }
-
-    @if (!isLoading && !imagePreview) {
-    <app-image-upload-zone [selectedOption]="selectedOption" (fileSelected)="onFileSelected($event)">
-    </app-image-upload-zone>
-    }
-  </mat-card>
-
+  <!-- Resultado del análisis -->
   <app-melanoma-result [result]="melanomaResult" [confidencePercentage]="confidencePercentage"></app-melanoma-result>
 
 </div>
