@@ -9,7 +9,17 @@ const config: Config = {
   moduleNameMapper: {
     '^@environments/(.*)$': '<rootDir>/src/environments/$1',
     '^@guards/(.*)$': '<rootDir>/src/app/core/guards/$1',
-  }
+  },
+  collectCoverage: true,
+  coverageDirectory: 'coverage',
+  coverageReporters: ['html', 'text-summary'],
+  collectCoverageFrom: [
+    'src/app/**/*.ts',
+    '!src/app/**/*.module.ts',
+    '!src/app/**/*.routing.ts',
+    '!src/app/**/index.ts',
+    '!src/main.ts'
+  ]
 };
 
 export default config;
