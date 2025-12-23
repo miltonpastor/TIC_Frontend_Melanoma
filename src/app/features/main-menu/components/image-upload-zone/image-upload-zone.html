@@ -1,45 +1,74 @@
-<div class="w-full h-full flex items-center justify-center" (drop)="onFileDrop($event)" (dragover)="onDragOver($event)">
+<div class="w-full h-full flex items-center justify-center p-6" (drop)="onFileDrop($event)"
+  (dragover)="onDragOver($event)">
 
   @if (selectedOption === 'upload') {
-  <div class="text-center">
+  <div class="text-center w-full">
     <input type="file" accept="image/*" (change)="onFileSelected($event)" #fileInput class="hidden">
-    <div class="flex flex-col items-center gap-4">
-      <p class="text-xl text-gray-500">Arrastrar y soltar una imagen aquí</p>
-      <p class="text-gray-400">o</p>
-      <button mat-raised-button color="primary" (click)="fileInput.click()">
+    <div
+      class="flex flex-col items-center gap-6 p-8 border-2 border-dashed border-primary-200 rounded-2xl bg-primary-50/30 hover:bg-primary-50 hover:border-primary-300 transition-all cursor-pointer"
+      (click)="fileInput.click()">
+      <div class="w-20 h-20 bg-primary-100 rounded-full flex items-center justify-center">
+        <mat-icon class="!text-primary-500" style="width: auto; height: auto; font-size:38px;">cloud_upload</mat-icon>
+      </div>
+      <div>
+        <p class="text-lg font-medium text-text-primary mb-1">Arrastra y suelta una imagen aquí</p>
+        <p class="text-text-muted">o haz clic para seleccionar</p>
+      </div>
+      <button mat-raised-button color="primary" type="button" class="!rounded-xl !px-6">
         Explorar archivos
       </button>
+      <p class="text-xs text-text-muted">Formatos soportados: JPG, PNG, WEBP</p>
     </div>
   </div>
   }
 
   @if (selectedOption === 'paste') {
-  <div class="text-center text-gray-500">
-    <p class="text-xl">Presiona Ctrl+V para pegar una imagen</p>
-    <p class="text-sm mt-2 text-gray-400">Copia una imagen y pégala aquí</p>
+  <div class="text-center w-full">
+    <div
+      class="flex flex-col items-center gap-6 p-8 border-2 border-dashed border-accent-200 rounded-2xl bg-accent-50/30">
+      <div class="w-20 h-20 bg-accent-100 rounded-full flex items-center justify-center">
+        <mat-icon class="!text-accent-600" style="width: auto; height: auto; font-size:38px;">content_paste</mat-icon>
+      </div>
+      <div>
+        <p class="text-lg font-medium text-text-primary mb-1">Presiona <kbd
+            class="px-2 py-1 bg-gray-100 rounded text-sm font-mono">Ctrl+V</kbd> para pegar</p>
+        <p class="text-text-muted">Copia una imagen y pégala aquí</p>
+      </div>
+    </div>
   </div>
   }
 
   @if (selectedOption === 'camera') {
   <div class="text-center w-full">
     @if (!isCameraActive) {
-    <div class="flex flex-col items-center gap-4">
-      <p class="text-xl text-gray-500">Tomar foto con la cámara</p>
-      <button mat-raised-button color="primary" (click)="startCamera()">
-        <mat-icon>camera_alt</mat-icon>
+    <div
+      class="flex flex-col items-center gap-6 p-8 border-2 border-dashed border-secondary-200 rounded-2xl bg-secondary-50/30">
+      <div class="w-20 h-20 bg-secondary-100 rounded-full flex items-center justify-center">
+        <mat-icon class="!text-secondary-500" style="width: auto; height: auto; font-size:38px;">camera_alt</mat-icon>
+      </div>
+      <div>
+        <p class="text-lg font-medium text-text-primary mb-1">Tomar foto con la cámara</p>
+        <p class="text-text-muted">Usa la cámara de tu dispositivo</p>
+      </div>
+      <button mat-raised-button color="primary" (click)="startCamera()" class="!rounded-xl !px-6">
+        <mat-icon class="mr-2">camera_alt</mat-icon>
         Activar cámara
       </button>
     </div>
     } @else {
     <div class="flex flex-col items-center gap-4 w-full">
-      <video #videoElement autoplay playsinline class="w-full max-w-2xl rounded-lg"></video>
-      <div class="flex gap-4 mb-4">
-        <button mat-raised-button color="primary" (click)="capturePhoto()">
-          <mat-icon>camera</mat-icon>
+      <div
+        class="w-80 h-80 flex items-center justify-center bg-gray-900 rounded-xl shadow-lg border border-gray-200 overflow-hidden">
+        <video #videoElement autoplay playsinline class="w-full h-full object-cover"></video>
+      </div>
+      <div class="flex gap-4">
+        <button mat-raised-button color="primary" (click)="capturePhoto()" class="!rounded-xl">
+          <mat-icon class="mr-2">camera</mat-icon>
           Capturar foto
         </button>
-        <button mat-raised-button color="warn" (click)="stopCamera()">
-          <mat-icon>close</mat-icon>
+        <button mat-stroked-button (click)="stopCamera()"
+          class="!rounded-xl !border-error-400 !text-error-500 hover:!bg-error-50">
+          <mat-icon class="mr-2">close</mat-icon>
           Cancelar
         </button>
       </div>

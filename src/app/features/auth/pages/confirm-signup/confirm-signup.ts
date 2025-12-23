@@ -43,10 +43,7 @@ export class ConfirmSignup implements OnInit {
     ) {
         this.buildForm();
         // Obtener el email del state de la navegación
-        const navigation = this._router.getCurrentNavigation();
-        if (navigation?.extras?.state) {
-            this.email = navigation.extras.state['email'];
-        }
+        this.email = history.state?.email || '';
     }
 
     ngOnInit(): void {

@@ -1,12 +1,14 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ViewChild } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
+import { MatIconModule } from '@angular/material/icon';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
+import { NgModel } from '@angular/forms';
 
 // Components
 import { MelanomaResultComponent } from '../../components/melanoma-result/melanoma-result';
@@ -27,6 +29,7 @@ import { RequestStatus } from '../../../../shared/types/request-status.type';
     MatSnackBarModule,
     MatFormFieldModule,
     MatSelectModule,
+    MatIconModule,
     FormsModule,
     MelanomaResultComponent,
     UploadOptionsComponent,
@@ -40,12 +43,13 @@ export class MainMenu {
   private readonly snackBar = inject(MatSnackBar);
 
   selectedOption: string = 'upload';
-  melanomaResult: 'benign' | 'malignant' | null = null;
+  melanomaResult: 'benign' | 'melanoma' | null = null;
   confidencePercentage: number = 0;
   uploadStatus: RequestStatus = 'init';
   selectedFile: File | null = null;
   imagePreview: string | null = null;
   modelType: 'cnn' | 'transformers' | null = null;
+  @ViewChild('modelSelectRef') modelSelectRef!: NgModel;
 
   onOptionSelected(option: string) {
     this.selectedOption = option;
@@ -71,6 +75,7 @@ export class MainMenu {
       return;
     }
     if (!this.modelType) {
+      this.modelSelectRef.control.markAsTouched();
       this.snackBar.open('Por favor seleccione el modelo de análisis', 'Cerrar', { duration: 3000 });
       return;
     }
@@ -106,8 +111,8 @@ export class MainMenu {
     if (className) {
       if (className.includes('benign') || className.includes('benigno')) {
         this.melanomaResult = 'benign';
-      } else if (className.includes('malignant') || className.includes('maligno')) {
-        this.melanomaResult = 'malignant';
+      } else if (className.includes('malignant') || className.includes('maligno') || className.includes('melanoma')) {
+        this.melanomaResult = 'melanoma';
       }
     }
   }

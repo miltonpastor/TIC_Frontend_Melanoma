@@ -10,31 +10,31 @@ import { CommonModule } from '@angular/common';
   templateUrl: './melanoma-result.html'
 })
 export class MelanomaResultComponent {
-  @Input() result: 'benign' | 'malignant' | null = null;
+  @Input() result: 'benign' | 'melanoma' | null = null;
   @Input() confidencePercentage: number = 0;
 
   get resultText(): string {
     if (this.result === 'benign') {
-      return 'Melanoma Benigno';
-    } else if (this.result === 'malignant') {
-      return 'Melanoma Maligno';
+      return 'Lesión Benigna';
+    } else if (this.result === 'melanoma') {
+      return 'Posible Melanoma Detectado';
     }
     return 'Sin resultado';
   }
 
   get resultColor(): string {
     if (this.result === 'benign') {
-      return 'text-green-600';
-    } else if (this.result === 'malignant') {
-      return 'text-red-600';
+      return '!text-success-600';
+    } else if (this.result === 'melanoma') {
+      return '!text-warning-600';
     }
-    return 'text-gray-500';
+    return '!text-text-muted';
   }
 
   get iconName(): string {
     if (this.result === 'benign') {
       return 'check_circle';
-    } else if (this.result === 'malignant') {
+    } else if (this.result === 'melanoma') {
       return 'warning';
     }
     return 'help_outline';
