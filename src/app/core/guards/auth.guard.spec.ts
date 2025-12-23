@@ -26,7 +26,7 @@ describe('authGuard', () => {
     });
   });
 
-  it('should allow access when user is authenticated', () => {
+  it('Debería permitir el acceso cuando el usuario está autenticado', () => {
     tokenService.isAuthenticated.mockReturnValue(true);
 
     const result = TestBed.runInInjectionContext(() =>
@@ -37,7 +37,7 @@ describe('authGuard', () => {
     expect(router.navigate).not.toHaveBeenCalled();
   });
 
-  it('should deny access and redirect to login when user is NOT authenticated', () => {
+  it('Debería denegar el acceso y redirigir al login cuando el usuario NO está autenticado', () => {
     tokenService.isAuthenticated.mockReturnValue(false);
 
     const result = TestBed.runInInjectionContext(() =>

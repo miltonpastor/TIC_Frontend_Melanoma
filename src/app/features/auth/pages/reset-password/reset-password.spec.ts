@@ -151,4 +151,34 @@ describe('ResetPassword', () => {
     spectator.component.goToLogin();
     expect(router.navigate).toHaveBeenCalledWith(['/auth/login']);
   });
+
+  it('codeInvalid debe ser false si el campo no está tocado', () => {
+    spectator.component.resetForm.patchValue({ code: '' });
+
+    expect(spectator.component.codeInvalid).toBe(false);
+  });
+
+  it('codeInvalid debe ser true si el campo está tocado e inválido', () => {
+    const code = spectator.component.code;
+    code?.markAsTouched();
+    code?.setValue('');
+
+    expect(spectator.component.codeInvalid).toBe(true);
+  });
+
+  it('passwordInvalid debe ser false cuando la contraseña es válida', () => {
+    spectator.component.resetForm.patchValue({
+      password: 'Test1234!'
+    });
+
+    expect(spectator.component.passwordInvalid).toBe(false);
+  });
+
+  it('confirmPasswordInvalid debe ser true si confirmPassword es inválido y tocado', () => {
+    const confirm = spectator.component.confirmPassword;
+    confirm?.markAsTouched();
+    confirm?.setValue('');
+
+    expect(spectator.component.confirmPasswordInvalid).toBe(true);
+  });
 });

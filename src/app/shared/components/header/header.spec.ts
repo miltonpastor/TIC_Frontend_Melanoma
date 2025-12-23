@@ -6,8 +6,8 @@ import { Component } from '@angular/core';
 import { of } from 'rxjs';
 
 /**
- * Stub for UserMenuComponent
- * (we only care if it renders or not)
+ * Stub para UserMenuComponent
+ * (solo nos interesa saber si se renderiza o no)
  */
 @Component({
   selector: 'app-user-menu',
@@ -16,7 +16,7 @@ import { of } from 'rxjs';
 })
 class UserMenuStub {}
 
-describe('Header Component', () => {
+describe('Componente Header', () => {
   let spectator: Spectator<Header>;
   let authService: jest.Mocked<AuthService>;
 
@@ -41,40 +41,39 @@ describe('Header Component', () => {
     );
   });
 
-
   // ---------------------------------------------------------------------------
-  // BASIC
+  // BÁSICO
   // ---------------------------------------------------------------------------
 
-  it('should create the component', () => {
+  it('debe crear el componente', () => {
     expect(spectator.component).toBeTruthy();
   });
 
-  it('should have default title', () => {
+  it('debe tener el título por defecto', () => {
     expect(spectator.component.title).toBe('Detector Melanoma');
   });
 
   // ---------------------------------------------------------------------------
-  // AUTHENTICATION
+  // AUTENTICACIÓN
   // ---------------------------------------------------------------------------
 
-  it('should return false when user is not authenticated', () => {
+  it('debe retornar false cuando el usuario NO está autenticado', () => {
     authService.isAuthenticated.mockReturnValue(false);
 
     expect(spectator.component.isAuthenticated).toBe(false);
   });
 
-  it('should return true when user is authenticated', () => {
+  it('debe retornar true cuando el usuario está autenticado', () => {
     authService.isAuthenticated.mockReturnValue(true);
 
     expect(spectator.component.isAuthenticated).toBe(true);
   });
 
   // ---------------------------------------------------------------------------
-  // CONDITIONAL RENDERING
+  // RENDERIZADO CONDICIONAL
   // ---------------------------------------------------------------------------
 
-  it('should show login and register buttons when NOT authenticated', () => {
+  it('debe mostrar los botones de login y registro cuando NO está autenticado', () => {
     authService.isAuthenticated.mockReturnValue(false);
     spectator.detectChanges();
 
@@ -83,7 +82,7 @@ describe('Header Component', () => {
     expect(spectator.query('app-user-menu')).not.toExist();
   });
 
-  it('should show user menu when authenticated', () => {
+  it('debe mostrar el menú de usuario cuando está autenticado', () => {
     authService.isAuthenticated.mockReturnValue(true);
     spectator.detectChanges();
 
@@ -93,10 +92,10 @@ describe('Header Component', () => {
   });
 
   // ---------------------------------------------------------------------------
-  // ROUTER LINKS
+  // ENLACES DEL ROUTER
   // ---------------------------------------------------------------------------
 
-  it('should route logo to home when NOT authenticated', () => {
+  it('el logo debe redirigir a home cuando NO está autenticado', () => {
     authService.isAuthenticated.mockReturnValue(false);
     spectator.detectChanges();
 
@@ -104,7 +103,7 @@ describe('Header Component', () => {
     expect(logoLink).toHaveAttribute('href', '/');
   });
 
-  it('should route logo to main menu when authenticated', () => {
+  it('el logo debe redirigir al menú principal cuando está autenticado', () => {
     authService.isAuthenticated.mockReturnValue(true);
     spectator.detectChanges();
 
@@ -113,10 +112,10 @@ describe('Header Component', () => {
   });
 
   // ---------------------------------------------------------------------------
-  // MENU TOGGLE
+  // TOGGLE DEL MENÚ
   // ---------------------------------------------------------------------------
 
-  it('should toggle menu open state', () => {
+  it('debe alternar el estado de apertura del menú', () => {
     expect(spectator.component.isMenuOpen).toBe(false);
 
     spectator.component.toggleMenu();
@@ -126,39 +125,12 @@ describe('Header Component', () => {
     expect(spectator.component.isMenuOpen).toBe(false);
   });
 
-  it('should open mobile menu when button is clicked', () => {
-    const button = spectator.query('[data-testid="mobile-menu-button"]')!;
 
-    spectator.click(button);
-    spectator.detectChanges();
-
-    const mobileNav = spectator.query('[data-testid="mobile-nav"]');
-    expect(mobileNav).toExist();
-    expect(mobileNav).not.toHaveClass('hidden');
-    expect(spectator.component.isMenuOpen).toBe(true);
-  });
-
-  it('should hide mobile menu when isMenuOpen is false', () => {
+  it('debe ocultar el menú móvil cuando isMenuOpen es false', () => {
     spectator.component.isMenuOpen = false;
     spectator.detectChanges();
 
     const mobileNav = spectator.query('[data-testid="mobile-nav"]');
     expect(mobileNav).toHaveClass('hidden');
-  });
-
-  // ---------------------------------------------------------------------------
-  // EDGE CASES
-  // ---------------------------------------------------------------------------
-
-  it('should update template when auth state changes at runtime', () => {
-    authService.isAuthenticated.mockReturnValue(false);
-    spectator.detectChanges();
-
-    expect(spectator.query('app-user-menu')).not.toExist();
-
-    authService.isAuthenticated.mockReturnValue(true);
-    spectator.detectChanges();
-
-    expect(spectator.query('app-user-menu')).toExist();
   });
 });

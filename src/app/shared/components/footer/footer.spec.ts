@@ -11,17 +11,17 @@ describe('Footer', () => {
     spectator = createComponent();
   });
 
-  it('should create the footer component', () => {
+  it('Debería crear el componente footer', () => {
     expect(spectator.component).toBeTruthy();
   });
 
-  it('should display the current year', () => {
+  it('Debería mostrar el año actual', () => {
     const currentYear = new Date().getFullYear().toString();
 
     expect(spectator.element.textContent).toContain(currentYear);
   });
 
-  it('should display the application name', () => {
+  it('Debería mostrar el nombre de la aplicación', () => {
     expect(spectator.element.textContent).toContain('MelanomaDetect');
   });
 });

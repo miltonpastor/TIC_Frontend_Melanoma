@@ -17,6 +17,9 @@ const config: Config = {
     'src/app/**/*.ts',
     '!src/app/**/*.module.ts',
     '!src/app/**/*.routing.ts',
+    '!src/app/**/*.routes.ts',
+    '!src/app/app.config.ts',
+    '!src/app/app.ts',
     '!src/app/**/index.ts',
     '!src/main.ts'
   ]

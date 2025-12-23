@@ -24,7 +24,7 @@ describe('publicGuard', () => {
     });
   });
 
-  it('should allow access when user is NOT authenticated', () => {
+  it('Deberia permitir el acceso cuando el usuario NO está autenticado', () => {
     tokenService.isAuthenticated.mockReturnValue(false);
 
     const result = TestBed.runInInjectionContext(() =>
@@ -35,7 +35,7 @@ describe('publicGuard', () => {
     expect(router.navigate).not.toHaveBeenCalled();
   });
 
-  it('should deny access and redirect to main menu when user is authenticated', () => {
+  it('Debería denegar el acceso y redirigir al menú principal cuando el usuario está autenticado', () => {
     tokenService.isAuthenticated.mockReturnValue(true);
 
     const result = TestBed.runInInjectionContext(() =>

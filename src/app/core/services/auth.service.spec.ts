@@ -86,4 +86,28 @@ describe('AuthService', () => {
     expect(spectator.service.isAuthenticated()).toBe(true);
     expect(mockTokenService.isAuthenticated).toHaveBeenCalled();
   });
+
+  it('debe enviar forgotPassword correctamente', () => {
+    const data = { email: 'test@test.com' };
+
+    spectator.service.forgotPassword(data as any).subscribe();
+
+    const req = spectator.expectOne(`${apiUrl}/forgot-password`, HttpMethod.POST);
+    expect(req.request.body).toEqual(data);
+  });
+
+  it('debe enviar la petición confirmSignup correctamente', () => {
+    const data = {
+      email: 'test@test.com',
+      code: '123456'
+    };
+
+    spectator.service.confirmSignup(data as any).subscribe();
+
+    const req = spectator.expectOne(`${apiUrl}/confirm-signup`, HttpMethod.POST);
+    expect(req.request.body).toEqual(data);
+    expect(req.request.headers.get('Content-Type')).toBe('application/json');
+
+    req.flush({ status: 'ok' });
+  });
 });
