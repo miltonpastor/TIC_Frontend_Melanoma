@@ -90,7 +90,7 @@
   <section class="py-8 md:py-16 px-4 bg-white relative">
     <div class="max-w-7xl mx-auto">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="group bg-surface rounded-2xl shadow-lg p-8 text-center border border-gray-300
+        <div data-testid="stat-card" class="group bg-surface rounded-2xl shadow-lg p-8 text-center border border-gray-300
            hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
           <div class="inline-flex items-center justify-center w-16 h-16 bg-primary-100 rounded-full mb-4
              transition-all duration-300
@@ -109,7 +109,7 @@
         </div>
 
         <div
-          class="group bg-surface rounded-2xl shadow-lg p-8 text-center border border-gray-300 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+          data-testid="stat-card" class="group bg-surface rounded-2xl shadow-lg p-8 text-center border border-gray-300 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
           <div class="inline-flex items-center justify-center w-16 h-16 bg-secondary-100  group-hover:bg-secondary-200 rounded-full mb-4 group-hover:scale-110 transition-all duration-300">
             <mat-icon style="width: auto; height: auto; font-size:38px;">schedule</mat-icon>
           </div>
@@ -118,7 +118,7 @@
         </div>
 
         <div
-          class="group bg-surface rounded-2xl shadow-lg p-8 text-center border border-gray-300 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+          data-testid="stat-card" class="group bg-surface rounded-2xl shadow-lg p-8 text-center border border-gray-300 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
           <div class="inline-flex items-center justify-center w-16 h-16 bg-accent-100 rounded-full mb-4 group-hover:bg-accent-200 group-hover:scale-110 transition-all duration-300 ">
             <mat-icon style="width: auto; height: auto; font-size:38px;">verified_user</mat-icon>
           </div>
@@ -162,9 +162,9 @@
             </div>
           </div>
           <div class="bg-surface rounded-2xl p-6 shadow-md border border-gray-100 group-hover:shadow-lg transition-all">
-            <mat-icon style="width: auto; height: auto; font-size:38px;">cloud_upload</mat-icon>
-            <h3 class="text-lg font-semibold text-text-primary mb-2">Carga una Imagen</h3>
-            <p class="text-text-secondary text-sm">Sube una foto de la lesión cutánea desde tu dispositivo</p>
+            <mat-icon style="width: auto; height: auto; font-size:38px;">settings</mat-icon>
+            <h3 class="text-lg font-semibold text-text-primary mb-2">Elige el modelo de IA</h3>
+            <p class="text-text-secondary text-sm">Selecciona entre los modelos CNN o Transformer</p>
           </div>
         </div>
 
@@ -177,9 +177,9 @@
             </div>
           </div>
           <div class="bg-surface rounded-2xl p-6 shadow-md border border-gray-100 group-hover:shadow-lg transition-all">
-            <mat-icon style="width: auto; height: auto; font-size:38px;">auto_fix_high</mat-icon>
-            <h3 class="text-lg font-semibold text-text-primary mb-2">Procesamiento IA</h3>
-            <p class="text-text-secondary text-sm">El modelo analiza la imagen en segundos</p>
+            <mat-icon style="width: auto; height: auto; font-size:38px;">cloud_upload</mat-icon>
+            <h3 class="text-lg font-semibold text-text-primary mb-2">Carga una Imagen</h3>
+            <p class="text-text-secondary text-sm">Sube una foto de la lesión cutánea desde tu dispositivo</p>
           </div>
         </div>
 
