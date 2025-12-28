@@ -83,12 +83,7 @@ export class ForgotPassword {
           },
           error: (err) => {
             this.status = 'failed';
-            console.error('Error al enviar código:', err);
-            if (err.error?.detail) {
-              this.statusMessage = err.error.detail;
-            } else {
-              this.statusMessage = 'Error al enviar el código de recuperación. Intenta de nuevo.';
-            }
+            this.statusMessage = 'Error al enviar el código de recuperación. Intenta de nuevo.';
           },
         });
     } else {
@@ -112,12 +107,7 @@ export class ForgotPassword {
         },
         error: (err) => {
           this.status = 'failed';
-          console.error('Error al reenviar código:', err);
-          if (err.error?.detail) {
-            this.statusMessage = err.error.detail;
-          } else {
-            this.statusMessage = 'Error al reenviar el código. Intenta de nuevo.';
-          }
+          this.statusMessage = 'Error al reenviar el código. Intenta de nuevo.';
         },
       });
   }

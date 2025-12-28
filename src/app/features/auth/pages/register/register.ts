@@ -117,9 +117,8 @@ export class Register {
           },
           error: (err) => {
             this.status = 'failed';
-            console.error('Error en registro:', err);
             if (err.error?.detail) {
-              if (err.error.detail.includes('already exists')) {
+              if (err.error?.detail.includes('already exists')) {
                 this.statusMessage = 'El correo electrónico ya está en uso.';
                 return;
               }
