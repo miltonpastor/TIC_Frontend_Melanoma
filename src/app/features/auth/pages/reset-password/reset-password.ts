@@ -123,12 +123,7 @@ export class ResetPassword implements OnInit {
                     },
                     error: (err) => {
                         this.status = 'failed';
-                        console.error('Error al restablecer contraseña:', err);
-                        if (err.error?.detail) {
-                            this.statusMessage = err.error.detail;
-                        } else {
-                            this.statusMessage = 'Error al restablecer la contraseña. Verifica el código e intenta de nuevo.';
-                        }
+                        this.statusMessage = 'Verifica el código e intenta de nuevo.';
                     },
                 });
         } else {

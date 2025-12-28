@@ -86,12 +86,7 @@ export class ConfirmSignup implements OnInit {
                     },
                     error: (err) => {
                         this.status = 'failed';
-                        console.error('Error en confirmación:', err);
-                        if (err.error?.detail) {
-                            this.statusMessage = err.error.detail;
-                        } else {
-                            this.statusMessage = 'Código inválido. Por favor verifica e intenta de nuevo.';
-                        }
+                        this.statusMessage = 'Código inválido. Por favor verifica e intenta de nuevo.';
                     },
                 });
         } else {
@@ -115,12 +110,7 @@ export class ConfirmSignup implements OnInit {
                 },
                 error: (err) => {
                     this.status = 'failed';
-                    console.error('Error al reenviar código:', err);
-                    if (err.error?.detail) {
-                        this.statusMessage = err.error.detail;
-                    } else {
-                        this.statusMessage = 'Error al reenviar el código. Intenta de nuevo.';
-                    }
+                    this.statusMessage = 'Error al reenviar el código. Intenta de nuevo.';
                 },
             });
     }
