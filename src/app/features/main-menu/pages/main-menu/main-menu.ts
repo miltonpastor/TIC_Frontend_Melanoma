@@ -95,6 +95,7 @@ export class MainMenu {
       }
     } catch (error: any) {
       this.uploadStatus = 'failed';
+      console.error('Error al subir imagen:', error);
       this.snackBar.open(
         error?.error?.detail || 'Error al procesar la imagen',
         'Cerrar',

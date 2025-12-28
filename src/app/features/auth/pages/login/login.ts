@@ -88,7 +88,8 @@ export class Login {
           },
           error: (err) => {
             this.status = 'failed';
-            this.statusMessage = 'Error al iniciar sesión. Verifica tus credenciales.';
+            console.error('Error en login:', err);
+              this.statusMessage = 'Error al iniciar sesión. Verifica tus credenciales.';
           },
         });
     } else {
