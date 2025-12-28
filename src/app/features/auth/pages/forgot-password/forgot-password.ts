@@ -9,6 +9,10 @@ import {
   FormGroup,
   ReactiveFormsModule,
   Validators,
+  FormBuilder,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
 } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { RequestStatus } from '../../../../shared/types/request-status.type';
@@ -28,13 +32,36 @@ import { CommonModule } from '@angular/common';
     RouterModule
   ],
   templateUrl: './forgot-password.html'
+  selector: 'app-forgot-password',
+  imports: [
+    CommonModule,
+    MatCardModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+    MatIconModule,
+    ReactiveFormsModule,
+    RouterModule
+  ],
+  templateUrl: './forgot-password.html'
 })
 export class ForgotPassword {
   public title: string = 'Recuperar contraseña';
   public status: RequestStatus = 'init';
   public statusMessage: string = '';
   public forgotForm!: FormGroup;
+  public title: string = 'Recuperar contraseña';
+  public status: RequestStatus = 'init';
+  public statusMessage: string = '';
+  public forgotForm!: FormGroup;
 
+  constructor(
+    private readonly _authService: AuthService,
+    private readonly _router: Router,
+    private readonly _formBuilder: FormBuilder,
+  ) {
+    this.buildForm();
+  }
   constructor(
     private readonly _authService: AuthService,
     private readonly _router: Router,
@@ -56,11 +83,30 @@ export class ForgotPassword {
       ],
     });
   }
+  private buildForm() {
+    this.forgotForm = this._formBuilder.group({
+      email: [
+        '',
+        [
+          Validators.required,
+          Validators.pattern(
+            /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+          ),
+        ],
+      ],
+    });
+  }
 
   get email() {
     return this.forgotForm.get('email');
   }
+  get email() {
+    return this.forgotForm.get('email');
+  }
 
+  get emailInvalid() {
+    return this.email?.touched && this.email.invalid;
+  }
   get emailInvalid() {
     return this.email?.touched && this.email.invalid;
   }
@@ -112,6 +158,9 @@ export class ForgotPassword {
       });
   }
 
+  goToLogin() {
+    this._router.navigate(['/auth/login']);
+  }
   goToLogin() {
     this._router.navigate(['/auth/login']);
   }
