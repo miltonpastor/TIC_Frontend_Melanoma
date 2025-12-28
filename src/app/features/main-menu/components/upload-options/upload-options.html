@@ -1,6 +1,6 @@
 <div class="flex flex-wrap justify-center gap-3">
   <button (click)="selectOption('upload')"
-    [class]="'flex items-center gap-2 px-5 py-3 rounded-xl font-medium transition-all duration-200 ' +
+    [class]="'flex items-center gap-2 px-5 py-3 rounded-xl font-medium transition-all duration-200 cursor-pointer ' +
                  (selectedOption === 'upload'
                    ? 'bg-primary-500 text-white shadow-md'
                    : 'bg-surface text-text-secondary border border-gray-200 hover:border-primary-300 hover:bg-primary-50')"
@@ -10,7 +10,7 @@
   </button>
 
   <button (click)="selectOption('paste')"
-    [class]="'flex items-center gap-2 px-5 py-3 rounded-xl font-medium transition-all duration-200 ' +
+    [class]="'flex items-center gap-2 px-5 py-3 rounded-xl font-medium transition-all duration-200 cursor-pointer ' +
                  (selectedOption === 'paste'
                    ? 'bg-primary-500 text-white shadow-md'
                    : 'bg-surface text-text-secondary border border-gray-200 hover:border-primary-300 hover:bg-primary-50')">
@@ -19,7 +19,7 @@
   </button>
 
   <button (click)="selectOption('camera')"
-    [class]="'flex items-center gap-2 px-5 py-3 rounded-xl font-medium transition-all duration-200 ' +
+    [class]="'flex items-center gap-2 px-5 py-3 rounded-xl font-medium transition-all duration-200 cursor-pointer ' +
                  (selectedOption === 'camera'
                    ? 'bg-primary-500 text-white shadow-md'
                    : 'bg-surface text-text-secondary border border-gray-200 hover:border-primary-300 hover:bg-primary-50')">
@@ -27,3 +27,4 @@
     Tomar Foto
   </button>
 </div>
+
